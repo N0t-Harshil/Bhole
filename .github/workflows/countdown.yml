@@ -1,0 +1,17 @@
+name: release countdown
+on:
+  schedule:
+    - cron: "5 0 * * *"   # every day, 00:05 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/countdown.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "README: update release countdown" && git push || echo "no change"

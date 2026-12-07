@@ -1,0 +1,8 @@
+torch>=2.4
+torchaudio>=2.4
+numpy>=1.26
+soundfile>=0.12
+pyarrow>=15          # downloading the corpora from Hugging Face
+onnx>=1.16           # optional: export to ONNX (tools/export_onnx.py)
+onnxruntime>=1.18    # optional: run the ONNX / int8 model
+pytest>=8            # tests
