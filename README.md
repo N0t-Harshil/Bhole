@@ -10,9 +10,9 @@ Tiny speech-to-text and text-to-speech models, built and trained from scratch on
 No GPU. No cloud. No borrowed weights.
 
 <!-- countdown:start -->
-![release](https://img.shields.io/badge/release-16%20days%20to%20go-C8FF2E?style=for-the-badge&labelColor=0B0B0B)
+![release](https://img.shields.io/badge/release-15%20days%20to%20go-C8FF2E?style=for-the-badge&labelColor=0B0B0B)
 
-**16 days** until the full release on **23 December 2026**.
+**15 days** until the full release on **23 December 2026**.
 <!-- countdown:end -->
 
 [Watch the launch video](media/bhole_launch.mp4)
