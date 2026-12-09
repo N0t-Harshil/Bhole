@@ -34,7 +34,7 @@ Named after Bhole (Lord Shiva), the one who listens to everyone.
 | Job | speech → text | text → speech, many voices |
 | Parameters | 7.4M | about 7.1M (5.5M acoustic + 1.7M vocoder) |
 | Trained on | LibriSpeech, 464 h, 132,553 clips | LibriTTS-R, 247 speakers |
-| Status | **done** | **training now** |
+| Status | **done** | **acoustic model done**, vocoder GAN phase next |
 
 About 15M parameters in total. Everything runs fully offline.
 
@@ -129,7 +129,7 @@ media/          launch video
 
 - [x] BHOLE-STT trained and evaluated (12.3% WER on test-clean)
 - [x] int8 ONNX export, 105× real time on CPU
-- [ ] BHOLE-TTS acoustic model (training now)
+- [x] BHOLE-TTS acoustic model (trained on CPU, 26,601 steps)
 - [ ] Vocoder adversarial (GAN) phase on a GPU
 - [ ] Release on 23 December 2026
 - [ ] Runs in the browser (onnxruntime-web)
