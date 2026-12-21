@@ -169,17 +169,17 @@ No punctuation, no capitals, no numbers as digits. Input longer than 30 s is cut
 ## 3. Use
 
 ```bash
-python -m bhole.cli tts --model tts.pt --text "Hello there." --speaker 0 --out hello.wav
-python -m bhole.cli stt --model stt.pt --audio hello.wav            # built-in LM
-python -m bhole.cli stt --model stt.pt --audio hello.wav --greedy   # fastest
+python -m bhole.cli tts --model weights/tts.pt --text "Hello there." --speaker 0 --out hello.wav
+python -m bhole.cli stt --model weights/stt.pt --audio hello.wav            # built-in LM
+python -m bhole.cli stt --model weights/stt.pt --audio hello.wav --greedy   # fastest
 ```
 
-TTS without PyTorch (`pip install onnxruntime numpy soundfile`, unzip `tts_onnx.zip`):
+TTS without PyTorch (`pip install onnxruntime numpy soundfile`, unzip `weights/tts_onnx.zip` in `weights/`):
 
 ```python
 from bhole.onnx_tts import OnnxTTS
 import soundfile as sf
-tts = OnnxTTS("tts_onnx")
+tts = OnnxTTS("weights/tts_onnx")
 sf.write("hello.wav", tts.say("Hello there.", spk=0), 24000)
 ```
 

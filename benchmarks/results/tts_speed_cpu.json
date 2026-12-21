@@ -1,0 +1,33 @@
+{
+ "file": "weights/tts.pt",
+ "file_mb": 13.07,
+ "device": "cpu",
+ "sentences": 349,
+ "runs": [
+  {
+   "threads": 1,
+   "rtfx": 22.2,
+   "ttfa_ms_median": 188.1,
+   "ttfa_ms_p95": 512.7,
+   "audio_s": 1729.3,
+   "peak_mem_mb": 712.9
+  },
+  {
+   "threads": 4,
+   "rtfx": 49.4,
+   "ttfa_ms_median": 90.0,
+   "ttfa_ms_p95": 192.4,
+   "audio_s": 1729.3,
+   "peak_mem_mb": 771.3
+  },
+  {
+   "threads": 8,
+   "rtfx": 53.1,
+   "ttfa_ms_median": 86.6,
+   "ttfa_ms_p95": 151.3,
+   "audio_s": 1729.3,
+   "peak_mem_mb": 804.8
+  }
+ ],
+ "params_m": 4.979
+}

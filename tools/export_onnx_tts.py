@@ -1,5 +1,5 @@
-"""Export the BHOLE TTS (tts.pt) to ONNX for a PyTorch-free runtime (bhole/onnx_tts.py: ONNX Runtime + NumPy).
-    python tools/export_onnx_tts.py      -> tts_onnx/ (4 graphs + lexicon + speakers), checked against PyTorch
+"""Export the BHOLE TTS (weights/tts.pt) to ONNX for a PyTorch-free runtime (bhole/onnx_tts.py: ONNX Runtime + NumPy).
+    python tools/export_onnx_tts.py      -> weights/tts_onnx/ + weights/tts_onnx.zip, checked against PyTorch
 """
 import json
 import os
@@ -14,7 +14,7 @@ sys.path.insert(0, ROOT)
 from bhole.g2p import build_g2p, phone_ids  # noqa: E402
 from bhole.tts2 import LF0_REF, BholeTTS2  # noqa: E402
 
-OUT = os.path.join(ROOT, "tts_onnx")
+OUT = os.path.join(ROOT, "weights", "tts_onnx")
 
 
 class Enc(nn.Module):
@@ -105,7 +105,7 @@ def export(mod, args, path, names, outs, dyn):
 if __name__ == "__main__":
     torch.set_grad_enabled(False)
     os.makedirs(OUT, exist_ok=True)
-    ck = torch.load(os.path.join(ROOT, "tts.pt"), map_location="cpu", weights_only=True)
+    ck = torch.load(os.path.join(ROOT, "weights", "tts.pt"), map_location="cpu", weights_only=True)
     a = ck["acoustic"]
     m = BholeTTS2(**a["config"])
     m.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in a["model"].items()})
@@ -161,3 +161,8 @@ if __name__ == "__main__":
         assert err < 1e-2
     total = sum(os.path.getsize(o(f)) for f in os.listdir(OUT))
     print(f"tts_onnx/: {total / 2**20:.1f} MB")
+    import zipfile
+    with zipfile.ZipFile(OUT + ".zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(os.listdir(OUT)):
+            z.write(o(f), "tts_onnx/" + f)
+    print(f"tts_onnx.zip: {os.path.getsize(OUT + '.zip') / 2**20:.1f} MB")

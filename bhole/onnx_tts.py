@@ -1,7 +1,7 @@
 """BHOLE TTS on ONNX Runtime + NumPy, no PyTorch.
 
     from bhole.onnx_tts import OnnxTTS
-    tts = OnnxTTS("tts_onnx")               # folder written by tools/export_onnx_tts.py
+    tts = OnnxTTS("weights/tts_onnx")       # folder from tts_onnx.zip (tools/export_onnx_tts.py)
     wav = tts.say("Hello there.", spk=0)    # float32 numpy array, 24 kHz
 
 The networks (G2P encoder/decoder, TTS encoder, TTS decoder) run as ONNX graphs. The parts between them are plain

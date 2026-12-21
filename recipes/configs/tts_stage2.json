@@ -1,0 +1,41 @@
+{
+ "run_dir": "runs/tts4",
+ "out": "runs/tts4/model.pt",
+ "train_manifest": "data/kokoro2/train.jsonl",
+ "speakers": "data/kokoro2/speakers.json",
+ "device": "cuda",
+ "num_workers": 4,
+ "steps": 150000,
+ "max_seconds": 144000,
+ "lr_half_life": 60000,
+ "save_every": 2000,
+ "batch_frames": 6500,
+ "max_batch": 24,
+ "grad_ckpt": true,
+ "ema": 0.999,
+ "depth_probs": [
+  0.1,
+  0.15,
+  0.25,
+  0.5
+ ],
+ "gan_ratio": 0.7,
+ "model": {
+  "d": 176,
+  "enc": 3,
+  "dec": 5,
+  "enc_loops": 4,
+  "dec_loops": 4,
+  "adaptive": true,
+  "pulse_always": true
+ },
+ "init": "runs/tts3_switch.pt",
+ "f0": "pyin",
+ "gan_balance": "wave",
+ "gan_start": 0,
+ "gan_ramp": 2000,
+ "tf_hold": 0,
+ "tf_ramp": 1,
+ "lr": 0.0002,
+ "warmup": 500
+}

@@ -1,0 +1,76 @@
+{
+ "ami": {
+  "wer": 42.91,
+  "ins": 2870,
+  "del": 8722,
+  "sub": 26532,
+  "audio_length": 30742.61075,
+  "inference_time": 1254.1991843967699,
+  "rtfx": 24.5117
+ },
+ "earnings22": {
+  "wer": 59.96,
+  "ins": 3988,
+  "del": 4199,
+  "sub": 21005,
+  "audio_length": 19531.6220625,
+  "inference_time": 499.88909389963374,
+  "rtfx": 39.0719
+ },
+ "gigaspeech": {
+  "wer": 42.08,
+  "ins": 14026,
+  "del": 30610,
+  "sub": 123436,
+  "audio_length": 127239.417,
+  "inference_time": 3341.37702429865,
+  "rtfx": 38.0799
+ },
+ "librispeech_test.clean": {
+  "wer": 16.71,
+  "ins": 683,
+  "del": 659,
+  "sub": 7512,
+  "audio_length": 19452.480625,
+  "inference_time": 486.1033284019213,
+  "rtfx": 40.0172
+ },
+ "librispeech_test.other": {
+  "wer": 32.15,
+  "ins": 1123,
+  "del": 1730,
+  "sub": 14137,
+  "audio_length": 19229.570125,
+  "inference_time": 503.18390189518686,
+  "rtfx": 38.2158
+ },
+ "spgispeech": {
+  "wer": 43.21,
+  "ins": 42959,
+  "del": 48072,
+  "sub": 327490,
+  "audio_length": 360007.4995,
+  "inference_time": 5701.12308390229,
+  "rtfx": 63.1468
+ },
+ "tedlium": {
+  "wer": 28.58,
+  "ins": 737,
+  "del": 1263,
+  "sub": 6056,
+  "audio_length": 9421.6420625,
+  "inference_time": 148.92633700033184,
+  "rtfx": 63.2638
+ },
+ "voxpopuli": {
+  "wer": 29.86,
+  "ins": 1579,
+  "del": 1875,
+  "sub": 9704,
+  "audio_length": 17747.6470625,
+  "inference_time": 242.77765290206298,
+  "rtfx": 73.1025
+ },
+ "average_wer": 36.93,
+ "rtfx": 49.5
+}

@@ -1,0 +1,17 @@
+{
+ "file": "weights/tts.pt",
+ "file_mb": 13.07,
+ "device": "cuda",
+ "sentences": 349,
+ "runs": [
+  {
+   "threads": null,
+   "rtfx": 65.2,
+   "ttfa_ms_median": 73.3,
+   "ttfa_ms_p95": 102.6,
+   "audio_s": 1729.3,
+   "peak_mem_mb": 102.1
+  }
+ ],
+ "params_m": 4.979
+}

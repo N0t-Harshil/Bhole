@@ -1,0 +1,30 @@
+{
+ "run_dir": "runs/stt4",
+ "train_manifest": "data/stt4_train.jsonl",
+ "dev_manifest": "data/bhole_stt_dev-clean.jsonl",
+ "out": "runs/stt4/bhole_stt.pt",
+ "model": {
+  "d": 176,
+  "n": 12,
+  "heads": 4,
+  "window": 32,
+  "dropout": 0.1,
+  "loops": 2
+ },
+ "init": "runs/stt_ftb/bhole_stt.pt",
+ "steps": 120000,
+ "fit_to_budget": false,
+ "max_seconds": 21600,
+ "batch_seconds": 120,
+ "max_batch": 16,
+ "max_utt_seconds": 20.0,
+ "lr": 0.0002,
+ "warmup": 1000,
+ "speed_perturb": true,
+ "eval_every": 10000,
+ "save_every": 2000,
+ "num_workers": 4,
+ "dev_subset": 300,
+ "device": "cuda",
+ "init_partial": true
+}

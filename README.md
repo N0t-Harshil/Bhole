@@ -103,33 +103,41 @@ Details, training data and all numbers: [MODEL.md](MODEL.md).
 pip install -r requirements.txt
 
 # text -> speech (speaker 0 = heart, 1 = fenrir)
-python -m bhole.cli tts --model tts.pt --text "Hello there." --speaker 0 --out hello.wav
+python -m bhole.cli tts --model weights/tts.pt --text "Hello there." --speaker 0 --out hello.wav
 
 # speech -> text
-python -m bhole.cli stt --model stt.pt --audio hello.wav
-python -m bhole.cli stt --model stt.pt --audio hello.wav --greedy   # fastest, no language model
+python -m bhole.cli stt --model weights/stt.pt --audio hello.wav
+python -m bhole.cli stt --model weights/stt.pt --audio hello.wav --greedy   # fastest, no language model
 ```
 
-**TTS without PyTorch:** unzip `tts_onnx.zip`, then (needs only `onnxruntime`, `numpy`, `soundfile`):
+**TTS without PyTorch:** unzip `weights/tts_onnx.zip` in `weights/`, then (needs only `onnxruntime`, `numpy`, `soundfile`):
 
 ```python
 from bhole.onnx_tts import OnnxTTS
 import soundfile as sf
-sf.write("hello.wav", OnnxTTS("tts_onnx").say("Hello there.", spk=0), 24000)
+sf.write("hello.wav", OnnxTTS("weights/tts_onnx").say("Hello there.", spk=0), 24000)
 ```
 
 The model files (`tts.pt`, `stt.pt`, `tts_onnx.zip`, `stt.onnx`, `stt_int8.onnx`) are on the
-[Releases](../../releases) page from **23 December 2026**.
+[Releases](../../releases) page from **23 December 2026**. Put them in `weights/`.
 
 ## Repo layout
 
 ```
-bhole/          models, training, text front end (verbalizer, G2P), decoders, ONNX TTS runtime, CLI
+bhole/          the package: models, trainers, text front end (verbalizer, G2P), decoders, ONNX TTS runtime, CLI
+weights/        the release model files (download from Releases; not in git)
+benchmarks/     leaderboard + speed scripts, our raw results, the published leaderboard snapshot
+recipes/        the data and training scripts + configs that built the release models
+tools/          ONNX export, README countdown
 tests/          pytest suite (python -m pytest)
-tools/          ONNX export, local runners, notebook builder
+legacy/         BHOLE v1 (Nov 2026): notebooks and local runners of the first pipeline
+docs/, media/   design notes, launch video
 MODEL.md        model card: architecture, data, training, results
 BENCHMARK.md    every measured number, and the published numbers next to them
 ```
+
+**Train it yourself:** [recipes/README.md](recipes/README.md). **Re-run the benchmarks:**
+[benchmarks/README.md](benchmarks/README.md).
 
 ## Credits
 

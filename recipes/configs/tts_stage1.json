@@ -1,0 +1,31 @@
+{
+ "run_dir": "runs/tts3",
+ "out": "runs/tts3/model.pt",
+ "train_manifest": "data/kokoro2/train.jsonl",
+ "speakers": "data/kokoro2/speakers.json",
+ "device": "cuda",
+ "num_workers": 4,
+ "steps": 150000,
+ "max_seconds": 172800,
+ "lr_half_life": 75000,
+ "save_every": 2000,
+ "batch_frames": 9000,
+ "max_batch": 32,
+ "grad_ckpt": true,
+ "ema": 0.999,
+ "depth_probs": [
+  0.1,
+  0.15,
+  0.25,
+  0.5
+ ],
+ "gan_ratio": 0.5,
+ "model": {
+  "d": 176,
+  "enc": 3,
+  "dec": 5,
+  "enc_loops": 4,
+  "dec_loops": 4,
+  "adaptive": true
+ }
+}

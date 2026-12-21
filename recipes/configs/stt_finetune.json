@@ -1,0 +1,29 @@
+{
+ "run_dir": "runs/stt5ft",
+ "train_manifest": "data/stt_ft50.jsonl",
+ "dev_manifest": "data/bhole_stt_dev-clean.jsonl",
+ "out": "runs/stt5ft/bhole_stt.pt",
+ "model": {
+  "d": 176,
+  "n": 22,
+  "heads": 4,
+  "window": 32,
+  "dropout": 0.1,
+  "loops": 2
+ },
+ "init": "runs/stt5/bhole_stt.pt",
+ "steps": 15000,
+ "fit_to_budget": false,
+ "max_seconds": 10800,
+ "batch_seconds": 120,
+ "max_batch": 16,
+ "max_utt_seconds": 20.0,
+ "lr": 0.0001,
+ "warmup": 1000,
+ "speed_perturb": true,
+ "eval_every": 5000,
+ "save_every": 2000,
+ "num_workers": 6,
+ "dev_subset": 300,
+ "device": "cuda"
+}

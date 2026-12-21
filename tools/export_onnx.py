@@ -1,6 +1,6 @@
 """Export the BHOLE STT acoustic model (log-mel -> CTC logits) to ONNX (fp32) and an int8 copy for fast CPU /
 browser use (onnxruntime, onnxruntime-web). The built-in char LM and beam search stay in Python (bhole.lm).
-    python tools/export_onnx.py            -> stt.onnx, stt_int8.onnx"""
+    python tools/export_onnx.py            -> weights/stt.onnx, weights/stt_int8.onnx"""
 import os
 import sys
 
@@ -31,10 +31,10 @@ def drop_weight_aliases(path):
     onnx.save(m, path)
 
 if __name__ == "__main__":
-    m, fe = load_stt(os.path.join(ROOT, "stt.pt"))
+    m, fe = load_stt(os.path.join(ROOT, "weights", "stt.pt"))
     wav = torch.randn(16000 * 5) * 0.1
     feat, fl = fe(wav[None], torch.tensor([wav.numel()]))
-    f32, i8 = os.path.join(ROOT, "stt.onnx"), os.path.join(ROOT, "stt_int8.onnx")
+    f32, i8 = os.path.join(ROOT, "weights", "stt.onnx"), os.path.join(ROOT, "weights", "stt_int8.onnx")
     torch.onnx.export(m, (feat, fl), f32, input_names=["feat", "lens"], output_names=["logits", "out_lens"],
                       dynamic_axes={"feat": {2: "T"}, "logits": {1: "Tp"}}, opset_version=17, dynamo=False)
     drop_weight_aliases(f32)

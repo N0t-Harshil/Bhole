@@ -22,7 +22,7 @@ g = {"__name__": "__main__", "display": print}
 def load(notebook="bhole-stt.ipynb"):
     """Read a notebook's code cells into `cells`, keyed by their '# Cell N' title (shell '!' lines dropped)."""
     cells.clear()
-    for c in json.load(open(os.path.join(ROOT, notebook), encoding="utf-8"))["cells"]:
+    for c in json.load(open(os.path.join(ROOT, "legacy", notebook), encoding="utf-8"))["cells"]:
         src = "".join(c["source"]).lstrip()
         if c["cell_type"] == "code":
             cells[src.split("—")[0].strip()] = "\n".join(l for l in src.splitlines() if not l.lstrip().startswith("!"))

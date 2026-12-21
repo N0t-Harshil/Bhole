@@ -1,7 +1,7 @@
 """Command line:
-    python -m bhole.cli stt --model stt.pt --audio a.wav [b.wav ...] [--greedy]
-    python -m bhole.cli tts --model tts.pt --text "Hello there" --speaker 0 --out hello.wav [--speed 1.0]
-    python -m bhole.cli speakers --model tts.pt
+    python -m bhole.cli stt --model weights/stt.pt --audio a.wav [b.wav ...] [--greedy]
+    python -m bhole.cli tts --model weights/tts.pt --text "Hello there" --speaker 0 --out hello.wav [--speed 1.0]
+    python -m bhole.cli speakers --model weights/tts.pt
     python -m bhole.cli pack --acoustic A.pt --vocoder V.pt --speakers speakers.json --out old_tts.pt  (old two-model TTS)
 """
 import argparse

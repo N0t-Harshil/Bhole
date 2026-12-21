@@ -23,5 +23,10 @@ __pycache__/
 .ipynb_checkpoints/
 *.wav
 
-# ONNX TTS folder (published zipped as a release file)
-tts_onnx/
+
+# release weights: published on the Releases page, only the README is in git
+weights/*
+!weights/README.md
+
+# benchmark judges, leaderboard code and test sets (see benchmarks/README.md)
+benchmarks/_deps/

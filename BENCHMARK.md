@@ -4,15 +4,15 @@ Every number measured on BHOLE so far, plus published numbers for comparison. Al
 locally on one RTX 5070 Laptop (8 GB) / 28-core CPU. Updated 21 Dec 2026.
 
 - **STT**: [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard) English short-form,
-  8 test sets, scored with the leaderboard's own normalizer (`runs/lb_asr.py`). Lower WER is better.
+  8 test sets, scored with the leaderboard's own normalizer (`benchmarks/lb_asr.py`). Lower WER is better.
 - **TTS**: [Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard) English, 5 sets
   (2,241 sentences), run locally with the leaderboard's own code: Qwen3-ASR-1.7B transcripts -> WER,
-  UTMOS22-strong -> naturalness (`runs/lb_tts.py`, `runs/lb_tts_score.py`). Plus a quick internal check:
-  UTMOS22 on 10 fixed dev sentences per voice (`runs/tts2_utmos.py`).
+  UTMOS22-strong -> naturalness (`benchmarks/lb_tts.py`, `benchmarks/lb_tts_score.py`). Plus a quick internal check:
+  UTMOS22 on 10 fixed dev sentences per voice (development script, not kept).
 
 ## 0. Release models
 
-| Release file | Development name | What |
+| Release file (`weights/`) | Development name | What |
 |---|---|---|
 | `tts.pt` | TTS4 | BHOLE TTS: 4.98M network + 0.83M G2P net + dictionary, fp16, 13.7 MB |
 | `tts_onnx.zip` | TTS4 | the same, as 4 ONNX graphs + dictionary (24.9 MB unpacked), runs without PyTorch |
@@ -197,7 +197,7 @@ TTS5 (more Kokoro data, 120k more steps) ties TTS4 on heart and is worse on fenr
 
 Published numbers: [Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard), results
 version 18 Dec 2026, English, no voice cloning, 52 models (read 21 Dec 2026 through the Space's public API; saved in
-`runs/lb_tts/published_2026-12-18.json`). BHOLE numbers are our own local run of the leaderboard's code on the same
+`benchmarks/published/open_tts_leaderboard_2026-12-18.json`). BHOLE numbers are our own local run of the leaderboard's code on the same
 2,241 sentences with the same judges (Qwen3-ASR-1.7B for WER, UTMOS22). BHOLE is not on the hosted board yet.
 
 **The headline average includes Gradium hard sentences.** The Space says: "averaged over Seed-TTS, CV3-Eval,
@@ -268,7 +268,7 @@ What it says:
 | TTS4 = `tts.pt` (fp16, network + G2P + dictionary) | 4.98M + 0.83M G2P | 13.7 MB | see below |
 | Earlier two-model TTS (acoustic + vocoder) | 5.47M + 1.66M | 14.4 MB | RTF 0.019 - 0.09 |
 
-**TTS4 speed, batch size 1** (`runs/tts_speed.py`; 348 sentences, every 5th of the 4 sets, 1,729 s of audio; first 3
+**TTS4 speed, batch size 1** (`benchmarks/tts_speed.py`; 348 sentences, every 5th of the 4 sets, 1,729 s of audio; first 3
 discarded as warm-up). BHOLE does not stream, so time to first audio = full generation time of the sentence.
 
 | Device | RTFx | TTFA median | TTFA p95 | Peak memory |
