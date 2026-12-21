@@ -54,12 +54,16 @@ class TTSMel(nn.Module):
 
 def pitch(wav: torch.Tensor, sr: int = TTS_SR, hop: int = TTS_HOP, fmin: float = 60.0,
           fmax: float = 400.0, frame: int = 1024, threshold: float = 0.45) -> torch.Tensor:
-    """Log-F0 per hop (0 = unvoiced) from normalised autocorrelation. Frames line up with TTSMel."""
+    """Log-F0 per hop (0 = unvoiced) from normalised autocorrelation. Frames line up with TTSMel.
+    wav (S,) -> (S // hop + 1,), or batched (B, S) -> (B, S // hop + 1); runs on wav's device."""
     wav = wav.float()
-    padded = F.pad(wav, (frame // 2, frame // 2))
-    frames = padded.unfold(0, frame, hop)[: wav.numel() // hop + 1]  # (N, frame)
+    lead = wav.shape[:-1]
+    padded = F.pad(wav.reshape(-1, wav.shape[-1]), (frame // 2, frame // 2))
+    frames = padded.unfold(-1, frame, hop)[:, : wav.shape[-1] // hop + 1]  # (B, N, frame)
+    n_fr = frames.shape[1]
+    frames = frames.reshape(-1, frame)
     frames = frames - frames.mean(-1, keepdim=True)
-    frames = frames * torch.hann_window(frame)
+    frames = frames * torch.hann_window(frame, device=wav.device)
     spec = torch.fft.rfft(frames, n=2 * frame)
     ac = torch.fft.irfft(spec.abs() ** 2, n=2 * frame)[:, :frame]
     energy = ac[:, :1]
@@ -75,4 +79,5 @@ def pitch(wav: torch.Tensor, sr: int = TTS_SR, hop: int = TTS_HOP, fmin: float =
     lag = lag + torch.where(denom.abs() > 1e-8, 0.5 * (a - c) / denom, torch.zeros_like(denom))
     rms = (energy[:, 0] / frame).sqrt()
     voiced = (peak > threshold) & (rms > 1e-3)
-    return torch.where(voiced, torch.log(sr / lag.clamp(min=1.0)), torch.zeros_like(lag))
+    out = torch.where(voiced, torch.log(sr / lag.clamp(min=1.0)), torch.zeros_like(lag))
+    return out.reshape(*lead, n_fr)

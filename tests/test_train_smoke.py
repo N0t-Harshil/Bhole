@@ -165,3 +165,12 @@ def test_prepare_writes_speakers_atomically(tmp_path, monkeypatch):
     prepare_tts.main({"stt": str(tmp_path / "stt.pt"), "manifest": str(tmp_path / "rows.jsonl"),
                       "out_dir": str(tmp_path / "f"), "min_score": -1e9, "num_workers": 0, "start": 0, "end": 2})
     assert any(p.endswith("speakers.json") for p in replaced)
+
+
+def test_e2e_windows_align_frames_and_audio():
+    from bhole.train_e2e import windows
+    hidden = torch.arange(100, dtype=torch.float)[None, :, None].repeat(1, 1, 4)
+    wav = torch.arange(99 * 256, dtype=torch.float)
+    h, y = windows(hidden, torch.tensor([100]), [wav], 8, 256)
+    f = int(h[0, 0, 0])
+    assert h.shape == (1, 9, 4) and y.shape == (1, 8 * 256) and y[0, 0] == f * 256

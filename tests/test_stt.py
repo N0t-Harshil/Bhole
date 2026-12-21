@@ -56,3 +56,10 @@ def test_transcribe_long_audio_is_chunked():
     m.forward = lambda *a, **k: (calls.append(a[0].shape[-1]), orig(*a, **k))[1]
     out = stt.transcribe(m, STTMel(), torch.randn(16000 * 95) * 0.1, "cpu", chunk_s=30)
     assert isinstance(out, str) and 1 <= len(calls) <= 4 and max(calls) <= 30 * 100 + 1
+
+
+def test_loops_keep_size_and_old_config():
+    a, b = stt.BholeSTT(d=64, n=2), stt.BholeSTT(d=64, n=2, loops=2)
+    assert "loops" not in a.config and b.config["loops"] == 2
+    assert sum(p.numel() for p in a.parameters()) == sum(p.numel() for p in b.parameters())
+    b.load_state_dict(a.state_dict())

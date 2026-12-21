@@ -68,3 +68,10 @@ def test_pitch_of_sine_and_silence():
     voiced = f0[10 : n // 2 - 10]
     assert torch.all((voiced - math.log(200)).abs() < 0.03)
     assert torch.all(f0[n // 2 + 10 :] == 0)
+
+
+def test_pitch_batched_matches_single():
+    w = torch.randn(3, 8192) * 0.1
+    w[1] = 0.3 * torch.sin(2 * math.pi * 180 * torch.arange(8192) / 24000)
+    b = audio.pitch(w)
+    assert b.shape == (3, 33) and all(torch.allclose(b[i], audio.pitch(w[i])) for i in range(3))

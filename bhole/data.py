@@ -79,7 +79,10 @@ class TTSDataset(Dataset):
         return len(self.rows)
 
     def __getitem__(self, i):
-        return torch.load(self.rows[i]["feat"], map_location="cpu", weights_only=True)
+        d = torch.load(self.rows[i]["feat"], map_location="cpu", weights_only=True)
+        if "spk" in self.rows[i]:  # the manifest's speaker id wins (lets a subset renumber its speakers)
+            d["spk"] = type(d["spk"])(self.rows[i]["spk"]) if not torch.is_tensor(d["spk"]) else torch.tensor(self.rows[i]["spk"], dtype=d["spk"].dtype)
+        return d
 
 
 def _pad(seqs, value=0):
@@ -113,7 +116,30 @@ class VocDataset(Dataset):
 
     def __getitem__(self, i):
         wav = load(self.rows[i]["path"], TTS_SR)
+        if "gta" in self.rows[i]:
+            return self._gta(i, wav)
         if wav.numel() <= self.segment:
             return torch.nn.functional.pad(wav, (0, self.segment - wav.numel()))
         s = random.randint(0, wav.numel() - self.segment)
         return wav[s: s + self.segment]
+
+    def _gta(self, i, wav):
+        """-> (wave segment, mel input of segment//hop + 1 frames): the acoustic model's teacher-forced mel
+        (rows with "gta") with probability 1 - real_mel_p, else the mel of the real segment."""
+        from .audio import TTS_HOP, TTSMel
+        if not hasattr(self, "_mel"):
+            self._mel = TTSMel()
+        hop, n = TTS_HOP, self.segment // TTS_HOP
+        gta = torch.load(self.rows[i]["gta"], map_location="cpu", weights_only=True).float()
+        T = min(gta.shape[0], wav.numel() // hop + 1)
+        f = random.randint(0, max(0, T - n - 1))
+        y = wav[f * hop: f * hop + self.segment]
+        y = torch.nn.functional.pad(y, (0, self.segment - y.numel()))
+        if random.random() < getattr(self, "real_mel_p", 0.3):
+            with torch.no_grad():
+                m = self._mel(y[None])[0].T
+        else:
+            m = gta[f: f + n + 1]
+            if m.shape[0] < n + 1:  # pad with the log-mel floor (silence)
+                m = torch.cat([m, m.new_full((n + 1 - m.shape[0], m.shape[1]), m.min().item())])
+        return y, m

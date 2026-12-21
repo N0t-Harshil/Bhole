@@ -55,3 +55,13 @@ def test_rmsnorm_conditional_starts_as_identity_scale():
     n = RMSNorm(8, cond_dim=4)
     x = torch.randn(2, 5, 8)
     assert torch.allclose(n(x, torch.zeros(2, 4)), RMSNorm(8)(x), atol=1e-6)
+
+
+def test_loops_share_weights_and_change_output():
+    torch.manual_seed(0)
+    s1, s2 = BholeStack(2, 64).eval(), BholeStack(2, 64, loops=2).eval()
+    s2.load_state_dict(s1.state_dict())  # same parameters, same names
+    assert sum(p.numel() for p in s1.parameters()) == sum(p.numel() for p in s2.parameters())
+    x, m = torch.randn(1, 30, 64), _mask([30], 30)
+    assert s2(x, m).shape == (1, 30, 64)
+    assert not torch.allclose(s1(x, m), s2(x, m))

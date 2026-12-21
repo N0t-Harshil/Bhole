@@ -67,10 +67,16 @@ def main(cfg=None):
         print(f"resumed at step {step} of {cfg['steps']}", flush=True)
     elif cfg.get("init"):  # continue training from a finished model (fresh optimizer + LR schedule)
         ck0 = torch.load(cfg["init"], map_location="cpu", weights_only=True)
-        if ck0["config"] != model.config:
+        # a looped model may start from an unlooped one; with init_partial also a shallower one (its first n blocks)
+        skip = {"loops", "n"} if cfg.get("init_partial") else {"loops"}
+        same = lambda c: {k: v for k, v in c.items() if k not in skip}
+        if same(ck0["config"]) != same(model.config):
             raise ValueError(f"init model config {ck0['config']} != this run's model config {model.config}")
-        model.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in ck0["model"].items()})
-        print(f"initialised from {cfg['init']}", flush=True)
+        sd, own = {k: v.float() if v.is_floating_point() else v for k, v in ck0["model"].items()}, model.state_dict()
+        if cfg.get("init_partial"):
+            sd = {k: v for k, v in sd.items() if k in own}
+        model.load_state_dict(sd, strict=not cfg.get("init_partial"))
+        print(f"initialised {len(sd)}/{len(own)} tensors from {cfg['init']}", flush=True)
     start_step = step
 
     def save():

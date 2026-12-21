@@ -1,9 +1,13 @@
 """Train the Bhole-Voc vocoder.   python -m bhole.train_voc --config voc.json
 
 Config keys: run_dir, train_manifest (rows {path} of 24 kHz-capable audio), out,
-model{d,n,heads,window}, steps, max_seconds, batch_size, segment, lr, gan_start,
+model{d,n,heads,window,loops}, init (fp16 vocoder file to start the generator from),
+mpd_ch, mrd_ch (discriminator widths: training only, no inference cost), steps, max_seconds, batch_size, segment, lr, gan_start,
 w_mel, w_stft, w_fm, log_every, save_every, num_workers, seed, device.
 Loss: w_mel*mel L1 + w_stft*multi-res STFT (+ adversarial + w_fm*feature matching after gan_start).
+Source-filter generators (model.sf) also get w_f0*L1 log-F0 on voiced frames + w_v*voicing BCE against
+audio.pitch of the real segment, and are driven by that real F0 with probability tf_p (else their own).
+init_partial: load only the init tensors whose shapes match (e.g. a plain vocoder's trunk into an sf one).
 """
 import os
 import random
@@ -13,7 +17,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from .audio import TTSMel
+from .audio import TTSMel, pitch
 from .data import VocDataset, read_jsonl
 from .trainutil import Checkpointer, MetricsLog, cosine_lr, device_and_amp, load_config, save_fp16
 from .vocoder import (MultiPeriodDisc, MultiResDisc, BholeVoc, disc_loss, feat_match_loss,
@@ -23,6 +27,8 @@ DEFAULTS = {
     "model": {}, "steps": 400_000, "max_seconds": 12 * 3600, "batch_size": 32, "segment": 8192,
     "lr": 2e-4, "gan_start": 20_000, "w_mel": 45.0, "w_stft": 2.0, "w_fm": 2.0, "log_every": 200,
     "save_every": 2000, "num_workers": 8, "seed": 20261122, "device": None, "fit_to_budget": False, "calib_steps": 300,
+    "init": None, "mpd_ch": [16, 64, 256, 256], "mrd_ch": 32,
+    "w_f0": 10.0, "w_v": 1.0, "tf_p": 0.5,
 }
 
 
@@ -36,7 +42,20 @@ def main(cfg=None):
     print(f"train {len(rows)} files | device {device}", flush=True)
 
     G = BholeVoc(**cfg["model"]).to(device)
-    mpd, mrd = MultiPeriodDisc().to(device), MultiResDisc().to(device)
+    if cfg["init"]:
+        ck0 = torch.load(cfg["init"], map_location="cpu", weights_only=True)
+        sd0, own = {k: v.float() for k, v in ck0["model"].items()}, G.state_dict()
+        if cfg.get("init_partial"):
+            sd0 = {k: v for k, v in sd0.items() if k in own and own[k].shape == v.shape}
+            print(f"partial init: {len(sd0)}/{len(own)} tensors", flush=True)
+        G.load_state_dict(sd0, strict=not cfg.get("init_partial"))
+        print(f"generator initialised from {cfg['init']}", flush=True)
+    mpd = MultiPeriodDisc(ch=cfg["mpd_ch"]).to(device)
+    mrd = MultiResDisc(ch=cfg["mrd_ch"]).to(device)
+    if cfg.get("init_disc"):  # discriminators from an earlier run's last.pt (same widths)
+        st = torch.load(cfg["init_disc"], map_location="cpu", weights_only=False)
+        mpd.load_state_dict(st["mpd"]); mrd.load_state_dict(st["mrd"])
+        print(f"discriminators initialised from {cfg['init_disc']}", flush=True)
     mel_fn = TTSMel().to(device)
     print(f"generator params {sum(p.numel() for p in G.parameters()) / 1e6:.2f}M", flush=True)
     opt_g = torch.optim.AdamW(G.parameters(), lr=cfg["lr"], betas=(0.8, 0.99))
@@ -71,13 +90,27 @@ def main(cfg=None):
                         drop_last=len(rows) >= cfg["batch_size"], num_workers=cfg["num_workers"],
                         pin_memory=device != "cpu")
         for y in dl:
-            y = y.to(device, non_blocking=True)
-            mel = mel_fn(y).transpose(1, 2)
-            with ac():
-                y_hat = G(mel)
+            if isinstance(y, (list, tuple)):  # (wave, input mel): teacher-forced acoustic-model mels
+                y, mel_in = y[0].to(device, non_blocking=True), y[1].to(device, non_blocking=True)
+                mel = mel_fn(y).transpose(1, 2)
+            else:
+                y = y.to(device, non_blocking=True)
+                mel = mel_in = mel_fn(y).transpose(1, 2)
+            parts = {}
+            if G.sf:
+                with torch.no_grad():
+                    f0_t = pitch(y)[:, : mel_in.shape[1]]
+                with ac():
+                    y_hat, lf0_hat, v_logit = G(mel_in, f0=f0_t if random.random() < cfg["tf_p"] else None, aux=True)
+                vt = (f0_t > 0).float()
+                f0_l = ((lf0_hat - f0_t).abs() * vt).sum() / vt.sum().clamp(min=1)
+                v_l = F.binary_cross_entropy_with_logits(v_logit, vt)
+                parts.update(f0=f0_l.item(), v=v_l.item())
+            else:
+                with ac():
+                    y_hat = G(mel_in)
             y_hat = y_hat.float()
             gan = step >= cfg["gan_start"]
-            parts = {}
 
             if gan:  # discriminator step
                 with ac():
@@ -91,6 +124,8 @@ def main(cfg=None):
             mel_l = F.l1_loss(mel_fn(y_hat).transpose(1, 2), mel)
             stft_l = mrstft_loss(y_hat, y)
             g_loss = cfg["w_mel"] * mel_l + cfg["w_stft"] * stft_l
+            if G.sf:
+                g_loss = g_loss + cfg["w_f0"] * f0_l + cfg["w_v"] * v_l
             parts.update(mel=mel_l.item(), stft=stft_l.item())
             if gan:
                 with ac():

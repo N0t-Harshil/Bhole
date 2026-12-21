@@ -192,13 +192,19 @@ def _lse(a, b):
 class BeamDecoder:
     """CTC prefix beam search over Bhole-STT's characters, with optional word LM shallow fusion."""
 
-    def __init__(self, lm=None, alpha=None, beta=None, beam=16, prune=-8.0, unk_penalty=-10.0, max_cands=8):
+    def __init__(self, lm=None, alpha=None, beta=None, beam=16, prune=-8.0, unk_penalty=-10.0, max_cands=8,
+                 clm=None, gamma=None):
+        """lm: word n-gram (WordLM); clm: built-in character LM (nlm.CharLM), weight gamma. Either, both or none."""
         self.lm, self.beam, self.prune, self.unk_penalty, self.max_cands = lm, beam, prune, unk_penalty, max_cands
-        p = lm.params if lm is not None else {}
+        self.clm = clm
+        p = dict(getattr(clm, "params", {}) or {}, **(lm.params if lm is not None else {}))
         self.alpha = p.get("alpha", 0.5) if alpha is None else alpha
         self.beta = p.get("beta", 1.0) if beta is None else beta
+        self.gamma = (p.get("gamma", 0.5) if gamma is None else gamma) if clm is not None else 0.0
         if lm is None:
-            self.alpha = self.beta = 0.0
+            self.alpha = 0.0
+            if clm is None:
+                self.beta = 0.0
 
     def _extend(self, parent, ch):
         lm_total, nw, hist, partial, ok = parent
@@ -221,7 +227,13 @@ class BeamDecoder:
         start_hist = (self.lm.bos,) if self.lm is not None else ()
         info = {"": (0.0, 0, start_hist, "", True)}
         beams = {"": (0.0, NEG)}
+        cs, cscore, g = None, {"": 0.0}, self.gamma
+        if self.clm is not None:
+            from .nlm import CharScorer
+            cs = CharScorer(self.clm)
         for row in lp:
+            if cs is not None:
+                cs.ensure(beams.keys())
             cands = np.nonzero(row > self.prune)[0]
             cands = cands[cands != BLANK]
             if len(cands) > self.max_cands:
@@ -254,11 +266,14 @@ class BeamDecoder:
                     child = text + ch
                     if child not in info:
                         info[child] = self._extend(info[text], ch)
+                        if cs is not None:
+                            cscore[child] = cscore[text] + cs.logp(text, c)
                     f = nxt.get(child)
                     if f is None:
                         f = nxt[child] = [NEG, NEG]
                     f[1] = _lse(f[1], p_new)
-            ranked = sorted(nxt.items(), key=lambda kv: self._rank(kv[1][0], kv[1][1], info[kv[0]]), reverse=True)
+            ranked = sorted(nxt.items(), key=lambda kv: self._rank(kv[1][0], kv[1][1], info[kv[0]])
+                            + g * cscore.get(kv[0], 0.0), reverse=True)
             beams = {k: (v[0], v[1]) for k, v in ranked[: self.beam]}
 
         best, best_s = "", -math.inf
@@ -270,6 +285,9 @@ class BeamDecoder:
             if self.lm is not None:
                 lm_total += self.lm.score(inf[2], self.lm.eos)
             s = _lse(pb, pnb) + self.alpha * lm_total + self.beta * inf[1]
+            if cs is not None:
+                cs.ensure([text])
+                s += g * (cscore[text] + cs.logp(text, 0))  # + end of sentence
             if s > best_s:
                 best, best_s = text, s
         return " ".join(best.split())
@@ -280,8 +298,9 @@ _G = {}
 
 
 def _job(args):
-    lp, alpha, beta, beam = args
-    return BeamDecoder(_G.get("lm"), alpha, beta, beam).decode(lp)
+    lp, alpha, beta, beam = args[:4]
+    gamma = args[4] if len(args) > 4 else None
+    return BeamDecoder(_G.get("lm"), alpha, beta, beam, clm=_G.get("clm"), gamma=gamma).decode(lp)
 
 
 def decode_many(log_probs, lm, alpha=None, beta=None, beam=16, workers=8):

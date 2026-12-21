@@ -1,7 +1,7 @@
 """Train the Bhole-TTS acoustic model.   python -m bhole.train_tts --config tts.json
 
 Config keys: run_dir, train_manifest / dev_manifest (features.jsonl rows from prepare_tts), speakers
-(speakers.json), out, model{d,enc,dec,spk_dim,heads,window,dropout}, steps, max_seconds,
+(speakers.json), out, init / init_speakers (warm start, keeping only those old speaker rows), model{d,enc,dec,spk_dim,heads,window,dropout}, steps, max_seconds,
 batch_frames (padded mel frames per batch), max_batch, lr, warmup, weight_decay, grad_clip,
 log_every, eval_every, save_every, dev_subset, average_last, num_workers, seed, device.
 """
@@ -61,6 +61,13 @@ def main(cfg=None):
         print("warning: dev manifest is empty - dev loss will not be computed", flush=True)
 
     model = BholeTTS(len(speakers), **cfg["model"]).to(device)
+    if cfg.get("init"):  # warm start from an acoustic file; init_speakers = the old speaker ids to keep, in order
+        sd = {k: v.float() if v.is_floating_point() else v
+              for k, v in torch.load(cfg["init"], map_location="cpu", weights_only=True)["model"].items()}
+        if cfg.get("init_speakers") is not None:
+            sd["speakers.weight"] = sd["speakers.weight"][torch.tensor(cfg["init_speakers"])]
+        model.load_state_dict(sd)
+        print(f"initialised from {cfg['init']}", flush=True)
     print(f"params {sum(p.numel() for p in model.parameters()) / 1e6:.2f}M", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], betas=(0.9, 0.98), weight_decay=cfg["weight_decay"])
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: cosine_lr(s, cfg["warmup"], cfg["steps"]))

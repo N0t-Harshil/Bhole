@@ -63,3 +63,17 @@ def test_voc_dataset_segments(tmp_path):
     rows = [{"path": _wav(tmp_path, "v.wav", 1.0, sr=24000)}, {"path": _wav(tmp_path, "short.wav", 0.1, sr=24000)}]
     ds = data.VocDataset(rows, segment=8192)
     assert ds[0].shape == (8192,) and ds[1].shape == (8192,)
+
+
+def test_voc_dataset_gta_segments(tmp_path):
+    import soundfile as sf
+    from bhole.audio import TTSMel
+    wav = torch.randn(24000 * 2) * 0.1
+    sf.write(tmp_path / "a.wav", wav.numpy(), 24000)
+    mel = TTSMel()(wav[None])[0].T
+    torch.save(mel, tmp_path / "a_gta.pt")
+    ds = data.VocDataset([{"path": str(tmp_path / "a.wav"), "gta": str(tmp_path / "a_gta.pt")}], segment=8192)
+    for p in (0.0, 1.0):
+        ds.real_mel_p = p
+        y, m = ds[0]
+        assert y.shape == (8192,) and m.shape == (8192 // 256 + 1, mel.shape[1])

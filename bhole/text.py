@@ -1,5 +1,5 @@
-"""Characters in, characters out. Both models use the same 29-symbol alphabet,
-so no pronunciation dictionary (G2P) is needed anywhere."""
+"""The STT's 29-symbol character alphabet, text normalisation and number spelling.
+(The TTS reads phonemes from its own G2P, bhole/g2p.py.)"""
 import re
 
 VOCAB = ["<blank>", " ", "'"] + [chr(c) for c in range(ord("a"), ord("z") + 1)]

@@ -1,8 +1,8 @@
 """Command line:
-    python -m bhole.cli stt --model bhole_stt.pt --audio a.wav [b.wav ...] [--lm bhole_lm.npz]
-    python -m bhole.cli tts --model bhole_tts.pt --text "Hello there" --speaker 42 --out hello.wav [--speed 1.0]
-    python -m bhole.cli speakers --model bhole_tts.pt
-    python -m bhole.cli pack --acoustic A.pt --vocoder V.pt --speakers speakers.json --out bhole_tts.pt
+    python -m bhole.cli stt --model stt.pt --audio a.wav [b.wav ...] [--greedy]
+    python -m bhole.cli tts --model tts.pt --text "Hello there" --speaker 0 --out hello.wav [--speed 1.0]
+    python -m bhole.cli speakers --model tts.pt
+    python -m bhole.cli pack --acoustic A.pt --vocoder V.pt --speakers speakers.json --out old_tts.pt  (old two-model TTS)
 """
 import argparse
 import sys
@@ -14,10 +14,11 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="bhole")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("stt"); s.add_argument("--model", required=True); s.add_argument("--audio", nargs="+", required=True)
-    s.add_argument("--lm", default=None, help="word language model (.npz) for beam-search decoding")
+    s.add_argument("--lm", default=None, help="old word language model (.npz); default: the model's built-in char LM")
+    s.add_argument("--greedy", action="store_true", help="no language model: fastest, less accurate")
     s.add_argument("--beam", type=int, default=16)
     t = sub.add_parser("tts"); t.add_argument("--model", required=True); t.add_argument("--text", required=True)
-    t.add_argument("--speaker", type=int, default=0); t.add_argument("--out", required=True)
+    t.add_argument("--speaker", type=int, default=0, help="0 = heart (female), 1 = fenrir (male)"); t.add_argument("--out", required=True)
     t.add_argument("--speed", type=float, default=1.0)
     k = sub.add_parser("speakers"); k.add_argument("--model", required=True)
     a = sub.add_parser("pack")
@@ -31,7 +32,10 @@ def main(argv=None):
         from .stt import load_stt, transcribe
         model, fe = load_stt(args.model, args.device)
         decoder = None
-        if args.lm:
+        if not args.greedy and not args.lm:
+            from .stt import load_decoder
+            decoder = load_decoder(args.model, beam=args.beam)
+        if args.lm and not args.greedy:
             from .lm import BeamDecoder, WordLM
             decoder = BeamDecoder(WordLM.load(args.lm), beam=args.beam)
         for path in args.audio:
@@ -51,7 +55,8 @@ def main(argv=None):
     elif args.cmd == "speakers":
         from .tts import load_tts
         for sp in load_tts(args.model)[2]:
-            print(f"{sp['id']:5d}  {sp['name']:>12}  {sp['minutes']:7.1f} min")
+            mins = f"  {sp['minutes']:7.1f} min" if "minutes" in sp else ""
+            print(f"{sp['id']:5d}  {sp['name']:>12}{mins}")
     elif args.cmd == "pack":
         from .tts import pack
         pack(args.acoustic, args.vocoder, args.speakers, args.out)

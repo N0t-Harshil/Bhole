@@ -8,13 +8,15 @@ from .text import BLANK, VOCAB, decode
 
 
 class BholeSTT(nn.Module):
-    def __init__(self, d=176, n=16, heads=4, window=32, dropout=0.1, n_mels=80):
+    def __init__(self, d=176, n=16, heads=4, window=32, dropout=0.1, n_mels=80, loops=1):
         super().__init__()
         self.config = dict(d=d, n=n, heads=heads, window=window, dropout=dropout, n_mels=n_mels)
+        if loops != 1:  # only stored when used, so configs of existing models stay unchanged
+            self.config["loops"] = loops
         self.sub = nn.Sequential(
             nn.Conv1d(n_mels, d, 3, stride=2), nn.SiLU(),
             nn.Conv1d(d, d, 3, stride=2), nn.SiLU())
-        self.blocks = BholeStack(n, d, heads=heads, window=window, dropout=dropout)
+        self.blocks = BholeStack(n, d, loops=loops, heads=heads, window=window, dropout=dropout)
         self.head = nn.Linear(d, len(VOCAB))
 
     @staticmethod
@@ -62,10 +64,24 @@ def cer(refs, hyps) -> float:
 
 
 # ------------------------------------------------------------ export / inference
-def save_inference(model: BholeSTT, path, state_dict=None) -> None:
+def save_inference(model: BholeSTT, path, state_dict=None, charlm=None) -> None:
+    """charlm: a nlm.save(...) blob - the built-in language model, kept in the same file."""
     sd = state_dict if state_dict is not None else model.state_dict()
-    torch.save({"kind": "bhole-stt", "config": model.config, "vocab": VOCAB,
-                "model": {k: v.half() if v.is_floating_point() else v for k, v in sd.items()}}, path)
+    blob = {"kind": "bhole-stt", "config": model.config, "vocab": VOCAB,
+            "model": {k: v.half() if v.is_floating_point() else v for k, v in sd.items()}}
+    if charlm is not None:
+        blob["charlm"] = charlm
+    torch.save(blob, path)
+
+
+def load_decoder(path, beam=16):
+    """The beam-search decoder with the file's built-in language model, or None if it has none."""
+    ck = torch.load(path, map_location="cpu", weights_only=True)
+    if "charlm" not in ck:
+        return None
+    from .lm import BeamDecoder
+    from .nlm import load
+    return BeamDecoder(clm=load(ck["charlm"]), beam=beam)
 
 
 def load_stt(path, device="cpu"):

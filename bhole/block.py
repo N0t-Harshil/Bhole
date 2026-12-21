@@ -116,12 +116,16 @@ class BholeBlock(nn.Module):
 
 
 class BholeStack(nn.Module):
-    def __init__(self, n, d, **kw):
+    """n Bhole blocks, run `loops` times with the same weights: more depth (compute) for zero extra parameters."""
+
+    def __init__(self, n, d, loops: int = 1, **kw):
         super().__init__()
+        self.loops = loops
         self.blocks = nn.ModuleList(BholeBlock(d, **kw) for _ in range(n))
         self.norm = RMSNorm(d, kw.get("cond_dim", 0))
 
     def forward(self, x, mask, c=None):
-        for b in self.blocks:
-            x = b(x, mask, c)
+        for _ in range(self.loops):
+            for b in self.blocks:
+                x = b(x, mask, c)
         return self.norm(x, c)

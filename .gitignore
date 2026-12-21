@@ -22,3 +22,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 *.wav
+
+# ONNX TTS folder (published zipped as a release file)
+tts_onnx/

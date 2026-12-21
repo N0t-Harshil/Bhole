@@ -3,30 +3,18 @@
 Release: **23 December 2026**
 
 ## Done
-- [x] BHOLE-STT trained: 12.3% WER / 4.6% CER on LibriSpeech test-clean
-- [x] STT int8 ONNX export: 8.7 MB, 105× real time on CPU
-- [x] TTS alignment with BHOLE-STT (27,968 clips, 247 speakers)
-- [x] TTS acoustic model trained on CPU (step 26,601, finished 9 Dec)
-- [x] Vocoder pre-GAN phase (20,000 steps)
-- [x] `bhole_tts.pt` packed (14.4 MB, 11–50× real time on CPU)
+- [x] BHOLE TTS (`tts.pt`): one 5M text→waveform model, 2 voices, Open TTS Leaderboard 2.52 % WER / UTMOS 4.44
+- [x] BHOLE STT (`stt.pt`): 10.1M + built-in char LM, Open ASR Leaderboard 28.10 % avg WER
+- [x] ONNX: `tts_onnx.zip` (runs without PyTorch), `stt.onnx`, `stt_int8.onnx`
+- [x] MODEL.md, BENCHMARK.md (published leaderboard numbers next to ours), README credits
 - [x] Repo, README with countdown, launch video
 
-## Next: GPU (Kaggle or RTX 5070)
-- [ ] Re-download LibriTTS-R train-clean-100 (deleted after CPU training)
-- [ ] Vocoder GAN phase: resume `runs/bhole_voc` with `VOC.update(steps=..., fit_to_budget=False)`
-- [ ] Re-pack `bhole_tts.pt` with the GAN vocoder
-- [ ] Listening test again (TTS → BHOLE-STT). Now: 43.7% WER on the 6-clip test; the goal is to beat it clearly
-- [ ] Listen to the samples yourself (naturalness, metallic sound)
-- [ ] Optional: STT stage 3 on all 960 h
-- [ ] Optional, only if retraining the acoustic model: add dropout to the pitch predictor (it overfits)
-
 ## Release (by 23 Dec)
-- [ ] Export TTS to ONNX
-- [ ] Upload models to Hugging Face with a model card (`bhole_stt.pt`, `bhole_lm.npz`, `bhole_tts.pt`, ONNX files)
-- [ ] Hugging Face Space demo: text → speech and microphone → text
-- [ ] GitHub Release with the model files
-- [ ] Update README: TTS results, roadmap ticks
-- [ ] Decide: open source or not
+- [ ] Push the code (`gh auth login` first)
+- [ ] GitHub Release with the model files: `tts.pt`, `stt.pt`, `tts_onnx.zip`, `stt.onnx`, `stt_int8.onnx`
+- [ ] Optional: Hugging Face model repo + Space demo (text → speech, microphone → text)
+- [ ] Optional: submit BHOLE TTS to the Open TTS Leaderboard
+- [ ] Clean up datasets, Kokoro files and intermediate runs (ask first)
 
 ## Share
 - [ ] Join Hugging Face Discord: https://discord.com/invite/JfAtkvEtRb (verify Discord email first)
@@ -35,4 +23,6 @@ Release: **23 December 2026**
 - [ ] Add descriptions and READMEs to the other GitHub repos before posting them
 
 ## Later
+- [ ] Better reading of numbers, dates, acronyms (Gradium hard sentences: 9.5 % WER)
+- [ ] A stronger STT
 - [ ] Runs in the browser (onnxruntime-web)
