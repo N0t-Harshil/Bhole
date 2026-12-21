@@ -190,3 +190,6 @@ sf.write("hello.wav", tts.say("Hello there.", spk=0), 24000)
 - **Qwen3-ASR-1.7B** (Qwen, Apache-2.0): the STT teacher (relabelled 497 h) and the WER judge in the TTS benchmark.
 - **UTMOS22** (SpeechMOS): naturalness judge. **Open ASR / Open TTS Leaderboards** (Hugging Face): test sets and code.
 - Datasets: LibriSpeech, People's Speech, AMI, VoxPopuli.
+
+## 5. Licence
+Apache-2.0 (code and model files). Third-party credits and licences: [NOTICE](NOTICE).

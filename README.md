@@ -155,6 +155,11 @@ BHOLE learned from these open models and resources. Thank you.
   for test sets and scoring code.
 - Datasets: LibriSpeech, People's Speech, AMI, VoxPopuli.
 
+## Licence
+
+Apache-2.0 for the code and the model files: see [LICENSE](LICENSE) and [NOTICE](NOTICE) (third-party
+credits; `tts.pt` contains the misaki dictionary, also Apache-2.0).
+
 ## Roadmap
 
 - [x] BHOLE TTS: one 5M model, text → waveform, 2 voices

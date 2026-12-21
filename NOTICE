@@ -1,0 +1,24 @@
+BHOLE
+Copyright 2026 Harshil (github.com/N0t-Harshil)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The code and the released model files (tts.pt, tts_onnx.zip, stt.pt, stt.onnx, stt_int8.onnx) are covered.
+
+Third-party material and teachers:
+
+- misaki (https://github.com/hexgrad/misaki), Copyright hexgrad, Apache License 2.0.
+  The US English gold + silver pronunciation lexicon is included, repacked, inside tts.pt and tts_onnx.zip.
+
+- Kokoro-82M (https://huggingface.co/hexgrad/Kokoro-82M), Copyright hexgrad, Apache License 2.0.
+  Used as the TTS teacher: all TTS training audio was generated with it (voices af_heart, am_fenrir).
+  No Kokoro weights are included.
+
+- tiny-voca (https://huggingface.co/n4ze3m/tiny-voca), Copyright n4ze3m, Apache License 2.0.
+  Ideas for the TTS waveform head and training recipe. No tiny-voca code or weights are included.
+
+- Qwen3-ASR-1.7B (https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf), Copyright Alibaba Cloud (Qwen), Apache License 2.0.
+  Used as the STT teacher (re-transcribed training audio) and as the WER judge in the benchmarks.
+  No Qwen weights are included.
+
+Training data: LibriSpeech (CC BY 4.0), People's Speech (CC BY / CC BY-SA), AMI Meeting Corpus (CC BY 4.0),
+VoxPopuli (CC0). No audio from these datasets is included in this repository or the model files.
