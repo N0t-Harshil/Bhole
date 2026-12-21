@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Model card and benchmarks
+    url: https://github.com/N0t-Harshil/Bhole/blob/main/MODEL.md
+    about: Architecture, training data, results and known limits of both models.
