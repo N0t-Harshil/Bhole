@@ -11,19 +11,19 @@ MODEL = "weights/tts.pt"
 OUT = pathlib.Path("launch_voice")
 HEART, FENRIR = 0, 1
 LINES = [  # (id, voice, text)
-    ("01_say", HEART, "Everyone has something to say."),
-    ("02_heard", FENRIR, "Not everyone gets heard."),
-    ("03_intro", HEART, "Introducing Bhole."),
-    ("04_proof", FENRIR, "Every word you are hearing right now is spoken by Bhole."),
-    ("05_small", HEART, "It has just five million parameters. Under fourteen megabytes."),
-    ("06_holds", FENRIR, "And it holds its own against models hundreds of times larger."),
-    ("07_laptop", HEART, "It runs on an ordinary laptop, fifty times faster than real time. Offline."),
-    ("08_listens", FENRIR, "And it listens too."),
-    ("09a_tagline", HEART, "Bhole. It listens to everyone,"),
-    ("09b_tagline", FENRIR, "so everyone can be heard."),
-    ("10_cta", FENRIR, "Open source. December twenty third."),
+    ("01_hook", HEART, "Every word in this video is spoken by one tiny model."),
+    ("02_name", FENRIR, "This is Bhole."),
+    ("03_small", HEART, "Five million parameters. Under fourteen megabytes."),
+    ("04_rank", FENRIR, "Fifteenth out of fifty three on the Open T T S Leaderboard tests."),
+    ("05_bigger", HEART, "Ahead of models eight hundred times its size."),
+    ("06_teacher", FENRIR, "Nearly as natural as its teacher. Sixteen times smaller."),
+    ("07_laptop", HEART, "Almost fifty times faster than real time. On a laptop. Offline."),
+    ("08_listens", FENRIR, "And it listens, too."),
+    ("09_tagline", HEART, "Small model. Big voice."),
+    ("10_cta", FENRIR, "Bhole. Open source. December twenty third."),
 ]
-NAMES = ["Bhole", "Bholay", "Bho lay"]  # three spellings of the name; pick the one that sounds right
+# The G2P reads "Bhole" as "bowl" (b'Ol); "Bholay" gives b'OlA, close to the Hindi bho-lay. "Bolay" is a spare.
+NAMES = ["Bholay", "Bolay"]
 
 
 def say(text, voice, out):
