@@ -9,9 +9,9 @@
 A tiny text-to-speech model and a tiny speech-to-text model, written and trained from scratch on one laptop.
 
 <!-- countdown:start -->
-![release](https://img.shields.io/badge/release-2%20days%20to%20go-C8FF2E?style=for-the-badge&labelColor=0B0B0B)
+![release](https://img.shields.io/badge/release-tomorrow-C8FF2E?style=for-the-badge&labelColor=0B0B0B)
 
-**2 days** until the full release on **23 December 2026**.
+**Tomorrow.** The full release lands on **23 December 2026**.
 <!-- countdown:end -->
 
 [Watch the launch video](media/bhole_launch.mp4)
