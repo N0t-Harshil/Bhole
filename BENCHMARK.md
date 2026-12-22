@@ -72,6 +72,9 @@ BHOLE STT is 2.7× smaller than Moonshine tiny and saw ~0.75 % of its audio; it 
 \* 200 LibriSpeech test-clean clips (every 13th), plain WER on upper-case reference text, not the leaderboard
 normalizer. STT RTFx here is the network alone, without decoding. TTS speed: same 348 sentences as 2.4.
 
+Peak RAM above is the whole process. The TTS's ONNX model alone (networks + dictionary, over a Python + ONNX Runtime
+baseline of 51 MB, Windows, 3 runs): **114 MB** loaded, 134 MB peak for a 3 s line, 266 MB peak for an 11 s line.
+
 ---
 
 ## 1. Speech-to-text (STT)

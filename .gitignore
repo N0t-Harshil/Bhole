@@ -30,3 +30,6 @@ weights/*
 
 # benchmark judges, leaderboard code and test sets (see benchmarks/README.md)
 benchmarks/_deps/
+
+# staged Hugging Face repo (tools/build_hf.py)
+dist/

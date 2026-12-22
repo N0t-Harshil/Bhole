@@ -7,7 +7,7 @@ Release: **23 December 2026**
 - [x] BHOLE STT (`stt.pt`): 10.1M + built-in char LM, Open ASR Leaderboard 28.10 % avg WER
 - [x] ONNX: `tts_onnx.zip` (runs without PyTorch), `stt.onnx`, `stt_int8.onnx`
 - [x] MODEL.md, BENCHMARK.md (published leaderboard numbers next to ours), README credits
-- [x] Repo, README with countdown, launch video
+- [x] Repo, README, launch video
 
 ## Release (by 23 Dec)
 - [ ] Push the code (`gh auth login` first)

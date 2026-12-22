@@ -4,17 +4,11 @@
 
 # BHOLE
 
-**It listens to everyone, so everyone can be heard.**
+**Tiny model. Big voice.**
 
 A tiny text-to-speech model and a tiny speech-to-text model, written and trained from scratch on one laptop.
 
-<!-- countdown:start -->
-![release](https://img.shields.io/badge/release-tomorrow-C8FF2E?style=for-the-badge&labelColor=0B0B0B)
-
-**Tomorrow.** The full release lands on **23 December 2026**.
-<!-- countdown:end -->
-
-[Watch the launch video](media/bhole_launch.mp4)
+**Open source, available now.** [Models on Hugging Face](https://huggingface.co/N0t-Harshil/BHOLE) · [Watch the launch video](media/bhole_launch.mp4) (all voices in it are BHOLE's own)
 
 </div>
 
@@ -27,7 +21,8 @@ A tiny text-to-speech model and a tiny speech-to-text model, written and trained
 | Job | text → 24 kHz speech, 2 voices | 16 kHz speech → text |
 | Parameters | **4.98M** (+ 0.83M pronunciation net) | 10.11M (+ 1.0M built-in language model) |
 | File | `tts.pt`, **13.7 MB** | `stt.pt`, 22.4 MB |
-| Runs | CPU, 49× real time; ONNX without PyTorch | CPU, 35× real time with its language model |
+| Runs | CPU, 49× real time (PyTorch) or 34× (ONNX, no PyTorch) | CPU, 35× real time with its language model |
+| RAM, model only | 114 MB loaded (ONNX), without the Python runtime; rises while speaking | |
 
 The TTS is the main release. The STT is a free add-on that will get better after release.
 
@@ -55,7 +50,7 @@ naturalness). BHOLE numbers are our own run. Published numbers as of 18 Dec 2026
 | Pocket-TTS | 100M | 3.27 | 0.71 | 4.37 |
 | VibeVoice-Realtime 0.5B | 1.4B | 3.65 | 1.03 | 4.46 |
 | CosyVoice3 0.5B | 110M | 3.81 | 0.73 | 4.27 |
-| Chatterbox | 800M | 3.84 | 0.98 | 4.40 |
+| Chatterbox | 800M | 3.84 | 0.98 | 4.41 |
 | Voxtral-4B-TTS | 4.0B | 4.22 | 1.58 | 4.28 |
 
 That would put BHOLE TTS **15th of 53** on the headline, at 5M parameters. Its naturalness is within 0.07 of
@@ -101,6 +96,8 @@ Details, training data and all numbers: [MODEL.md](MODEL.md).
 
 ```bash
 pip install -r requirements.txt
+pip install -U huggingface_hub
+hf download N0t-Harshil/BHOLE --include "*.pt" --include "tts_onnx/*" --local-dir weights     # the model files
 
 # text -> speech (speaker 0 = heart, 1 = fenrir)
 python -m bhole.cli tts --model weights/tts.pt --text "Hello there." --speaker 0 --out hello.wav
@@ -110,7 +107,7 @@ python -m bhole.cli stt --model weights/stt.pt --audio hello.wav
 python -m bhole.cli stt --model weights/stt.pt --audio hello.wav --greedy   # fastest, no language model
 ```
 
-**TTS without PyTorch:** unzip `weights/tts_onnx.zip` in `weights/`, then (needs only `onnxruntime`, `numpy`, `soundfile`):
+**TTS without PyTorch** (needs only `onnxruntime`, `numpy`, `soundfile`):
 
 ```python
 from bhole.onnx_tts import OnnxTTS
@@ -118,17 +115,17 @@ import soundfile as sf
 sf.write("hello.wav", OnnxTTS("weights/tts_onnx").say("Hello there.", spk=0), 24000)
 ```
 
-The model files (`tts.pt`, `stt.pt`, `tts_onnx.zip`, `stt.onnx`, `stt_int8.onnx`) are on the
-[Releases](../../releases) page from **23 December 2026**. Put them in `weights/`.
+Only want to try it? The [Hugging Face page](https://huggingface.co/N0t-Harshil/BHOLE) has voice samples and a one-command quick start.
+The STT's ONNX files are made from `stt.pt` with `python tools/export_onnx.py`.
 
 ## Repo layout
 
 ```
 bhole/          the package: models, trainers, text front end (verbalizer, G2P), decoders, ONNX TTS runtime, CLI
-weights/        the release model files (download from Releases; not in git)
+weights/        the release model files (download from Hugging Face; not in git)
 benchmarks/     leaderboard + speed scripts, our raw results, the published leaderboard snapshot
 recipes/        the data and training scripts + configs that built the release models
-tools/          ONNX export, README countdown
+tools/          ONNX export, Hugging Face package, launch video voice
 tests/          pytest suite (python -m pytest)
 legacy/         BHOLE v1 (Nov 2026): notebooks and local runners of the first pipeline
 docs/, media/   design notes, launch video
@@ -165,7 +162,7 @@ credits; `tts.pt` contains the misaki dictionary, also Apache-2.0).
 - [x] BHOLE TTS: one 5M model, text → waveform, 2 voices
 - [x] BHOLE STT: 10M model with a built-in language model
 - [x] ONNX exports (TTS runs without PyTorch; STT int8)
-- [ ] Release on 23 December 2026
+- [x] Release, 23 December 2026
 - [ ] Better reading of numbers, dates and acronyms (the TTS's weakest spot)
 - [ ] A stronger STT
 - [ ] Runs in the browser (onnxruntime-web)
