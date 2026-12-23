@@ -13,6 +13,7 @@ def test_phonemize_words_punctuation_numbers_and_function_words():
     assert g.phonemize("Is it 5 o'clock, really?") == "ɪz ɪt fˈIv əklˈɑk, ɹˈiᵊli?"
     assert g.phonemize("The apple, the dog. A cat") == "ði ˈæpᵊl, ðə dˈɔɡ. ɐ kˈæt"
     assert g.phonemize("cats jumped") == "kˈæts ʤˈʌmpt"
+    assert g.phonemize("BHOLE, Bhole's bhole") == "bˈOlˌA, bˈOlˌAz bˈOlˌA"
 
 
 def test_unknown_words_use_the_net_and_lexicon_round_trips():

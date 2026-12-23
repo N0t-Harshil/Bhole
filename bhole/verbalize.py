@@ -214,7 +214,7 @@ def verbalize(text: str) -> str:
     # negative numbers
     t = re.sub(r"(?<![\w])-(\d)", r" minus \1", t)
     # acronyms of 2-5 capitals are spelled ("PDF", "ID", "BA"); a few words are said as words
-    t = re.sub(r"\b[A-Z]{2,5}s?\b", lambda m: m.group(0) if m.group(0) in ("NASA", "NATO", "UNESCO", "OK") else
+    t = re.sub(r"\b[A-Z]{2,5}s?\b", lambda m: m.group(0) if m.group(0) in ("NASA", "NATO", "UNESCO", "OK", "BHOLE") else
                " " + spell_letters(m.group(0).rstrip("s")) + ("s" if m.group(0).endswith("s") and len(m.group(0)) > 2 else "") + " ", t)
     for sym, rep in SYMBOLS:
         t = t.replace(sym, rep)

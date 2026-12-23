@@ -188,6 +188,9 @@ _VOWELS = set("AIOQWYaeiouæɐɑɒɔəɚɛɜɪʊʌᵊᵻ")
 _FUNCTION = {"a": ("ɐ", "ɐ"), "the": ("ðə", "ði")}
 _LETTER_NAMES = {}  # spoken letter names that verbalize() writes ("ay", "bee" ...) -> the letter's lexicon entry
 
+_NAMES = {"bhole": "bˈOlˌA"}  # its own name, missing from the dictionary: "BOH-lay"
+
+
 class G2P:
     """phonemize(text) -> phoneme string. lexicon: {word: phonemes}; net: G2PNet or None (unknown words skipped)."""
 
@@ -199,7 +202,7 @@ class G2P:
         for k in (w, w.lower(), w.capitalize()):
             if k in self.lex:
                 return self.lex[k]
-        return None
+        return _NAMES.get(w.lower())
 
     def _suffix(self, w: str):
         """Dictionary stem + regular English suffix (misaki-style rules, simplified)."""
