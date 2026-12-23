@@ -1,0 +1,967 @@
+{
+ "5set": {
+  "scope": "**53 model(s)** evaluated on **all** of 🇬🇧 English across **every** selected dataset — averaged over Seed-TTS, CV3-Eval, MiniMax, ZTTS2-Mini-clean, Gradium-hard, without voice cloning.",
+  "rows": [
+   {
+    "rank": 1,
+    "model": "neuphonic/neutts-mini-1",
+    "wer": 1.07,
+    "rtfx": 19.08,
+    "utmos": 4.4,
+    "size_b": 0.047,
+    "checkpoint_gb": 0.079
+   },
+   {
+    "rank": 2,
+    "model": "oddadmix/tiny-voca-english",
+    "wer": 1.1,
+    "rtfx": 54.19,
+    "utmos": 4.55,
+    "size_b": 0.0045,
+    "checkpoint_gb": 0.021
+   },
+   {
+    "rank": 3,
+    "model": "oddadmix/micro-voca-english",
+    "wer": 1.11,
+    "rtfx": 65.48,
+    "utmos": 4.53,
+    "size_b": 0.0023,
+    "checkpoint_gb": 0.012
+   },
+   {
+    "rank": 4,
+    "model": "software-mansion/Reverb-TTS",
+    "wer": 1.59,
+    "rtfx": 200.23,
+    "utmos": 4.46,
+    "size_b": 0.297,
+    "checkpoint_gb": 0.594
+   },
+   {
+    "rank": 5,
+    "model": "gradium/phonon-31m-en",
+    "wer": 1.66,
+    "rtfx": 4.7,
+    "utmos": 4.45,
+    "size_b": 0.0411,
+    "checkpoint_gb": 0.103
+   },
+   {
+    "rank": 6,
+    "model": "gradium/phonon-13.3m-en",
+    "wer": 1.66,
+    "rtfx": 7.44,
+    "utmos": 4.47,
+    "size_b": 0.016,
+    "checkpoint_gb": 0.04
+   },
+   {
+    "rank": 7,
+    "model": "ConwayResearch/Underdog-Woof",
+    "wer": 1.67,
+    "rtfx": 13.47,
+    "utmos": 4.45,
+    "size_b": 0.038,
+    "checkpoint_gb": 0.041
+   },
+   {
+    "rank": 8,
+    "model": "gradium/phonon-40m-en",
+    "wer": 1.75,
+    "rtfx": 4.28,
+    "utmos": 4.45,
+    "size_b": 0.0505,
+    "checkpoint_gb": 0.122
+   },
+   {
+    "rank": 9,
+    "model": "hexgrad/Kokoro-82M",
+    "wer": 1.84,
+    "rtfx": 73.29,
+    "utmos": 4.51,
+    "size_b": 0.08,
+    "checkpoint_gb": 0.327
+   },
+   {
+    "rank": 10,
+    "model": "sahilmahendrakar/Paradee-8M-v1.3",
+    "wer": 1.93,
+    "rtfx": 49.43,
+    "utmos": 4.38,
+    "size_b": 0.008,
+    "checkpoint_gb": 0.008
+   },
+   {
+    "rank": 11,
+    "model": "gradium/phonon-6.8m-en",
+    "wer": 1.95,
+    "rtfx": 7.87,
+    "utmos": 4.46,
+    "size_b": 0.0095,
+    "checkpoint_gb": 0.026
+   },
+   {
+    "rank": 12,
+    "model": "maya-research/maya2-native",
+    "wer": 2.12,
+    "rtfx": 99.48,
+    "utmos": 4.13,
+    "size_b": 2.03,
+    "checkpoint_gb": 5.005
+   },
+   {
+    "rank": 13,
+    "model": "drmhse/nano-edge-tts-standalone",
+    "wer": 2.19,
+    "rtfx": 747.5,
+    "utmos": 4.46,
+    "size_b": 0.0033,
+    "checkpoint_gb": 0.013
+   },
+   {
+    "rank": 14,
+    "model": "n4ze3m/tiny-voca (M2)",
+    "wer": 2.2,
+    "rtfx": 51.08,
+    "utmos": 4.35,
+    "size_b": 0.0045,
+    "checkpoint_gb": 0.018
+   },
+   {
+    "rank": 15,
+    "model": "n4ze3m/tiny-voca (F2)",
+    "wer": 2.23,
+    "rtfx": 56.28,
+    "utmos": 4.43,
+    "size_b": 0.0045,
+    "checkpoint_gb": 0.018
+   },
+   {
+    "rank": 16,
+    "model": "karlhajal/neural-concat-tts",
+    "wer": 2.43,
+    "rtfx": 16.96,
+    "utmos": 4.17,
+    "size_b": 0.02,
+    "checkpoint_gb": 0.379
+   },
+   {
+    "rank": 17,
+    "model": "Zyphra/ZONOS3-Mini",
+    "wer": 2.48,
+    "rtfx": 65.47,
+    "utmos": 4.35,
+    "size_b": 0.8,
+    "checkpoint_gb": 9.733
+   },
+   {
+    "rank": 18,
+    "model": "IndexTeam/IndexTTS-2.5",
+    "wer": 2.72,
+    "rtfx": 2.34,
+    "utmos": 3.93,
+    "size_b": 1.67,
+    "checkpoint_gb": 5.474
+   },
+   {
+    "rank": 19,
+    "model": "spybyscript/scyllasband",
+    "wer": 2.75,
+    "rtfx": 106.98,
+    "utmos": 4.34,
+    "size_b": 0.16,
+    "checkpoint_gb": 0.816
+   },
+   {
+    "rank": 20,
+    "model": "BreezeBlue/Breeze-TTS-2",
+    "wer": 2.79,
+    "rtfx": 3.29,
+    "utmos": 3.92,
+    "size_b": 3.47,
+    "checkpoint_gb": 7.649
+   },
+   {
+    "rank": 21,
+    "model": "jordand/echo-tts-base",
+    "wer": 2.83,
+    "rtfx": 4.47,
+    "utmos": 4.28,
+    "size_b": 2.8,
+    "checkpoint_gb": 5.602
+   },
+   {
+    "rank": 22,
+    "model": "lion-ai/wilga",
+    "wer": 2.86,
+    "rtfx": 38.46,
+    "utmos": 4.25,
+    "size_b": 0.006,
+    "checkpoint_gb": 0.048
+   },
+   {
+    "rank": 23,
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "wer": 2.87,
+    "rtfx": 12.82,
+    "utmos": 4.43,
+    "size_b": 1.92,
+    "checkpoint_gb": 4.516
+   },
+   {
+    "rank": 24,
+    "model": "inclusionAI/Ming-3.0-tts-0.5B",
+    "wer": 3.1,
+    "rtfx": 1.15,
+    "utmos": 4.3,
+    "size_b": 1.48,
+    "checkpoint_gb": 2.987
+   },
+   {
+    "rank": 25,
+    "model": "kyutai/pocket-tts",
+    "wer": 3.17,
+    "rtfx": 9.32,
+    "utmos": 4.37,
+    "size_b": 0.1,
+    "checkpoint_gb": 0.236
+   },
+   {
+    "rank": 26,
+    "model": "fishaudio/drama-3",
+    "wer": 3.23,
+    "rtfx": 21.66,
+    "utmos": 4.44,
+    "size_b": 35.0,
+    "checkpoint_gb": 41.475
+   },
+   {
+    "rank": 27,
+    "model": "owensong/Inflect-Mini-v3",
+    "wer": 3.29,
+    "rtfx": 48.37,
+    "utmos": 4.46,
+    "size_b": 0.0343,
+    "checkpoint_gb": 0.165
+   },
+   {
+    "rank": 28,
+    "model": "bosonai/higgs-tts-3-4b",
+    "wer": 3.31,
+    "rtfx": 60.92,
+    "utmos": 4.43,
+    "size_b": 4.65,
+    "checkpoint_gb": 9.31
+   },
+   {
+    "rank": 29,
+    "model": "ampixa/sanoTTS (heart)",
+    "wer": 3.35,
+    "rtfx": 130.83,
+    "utmos": 3.31,
+    "size_b": 0.0023,
+    "checkpoint_gb": 0.009
+   },
+   {
+    "rank": 30,
+    "model": "Edge0/Audio8-TTS-Realistic-0.6b",
+    "wer": 3.41,
+    "rtfx": 10.88,
+    "utmos": 4.44,
+    "size_b": 0.94,
+    "checkpoint_gb": 2.552
+   },
+   {
+    "rank": 31,
+    "model": "ampixa/sanoTTS (heart-nano)",
+    "wer": 3.42,
+    "rtfx": 171.17,
+    "utmos": 3.89,
+    "size_b": 0.0001,
+    "checkpoint_gb": 0.000345
+   },
+   {
+    "rank": 32,
+    "model": "microsoft/VibeVoice-Realtime-0.5B",
+    "wer": 3.53,
+    "rtfx": 2.68,
+    "utmos": 4.46,
+    "size_b": 1.36,
+    "checkpoint_gb": 2.035
+   },
+   {
+    "rank": 33,
+    "model": "WhissleAI/steer-tts-edge",
+    "wer": 3.53,
+    "rtfx": 95.95,
+    "utmos": 4.32,
+    "size_b": 0.0155,
+    "checkpoint_gb": 0.011
+   },
+   {
+    "rank": 34,
+    "model": "Supertone/supertonic-3",
+    "wer": 3.61,
+    "rtfx": 51.52,
+    "utmos": 4.45,
+    "size_b": 0.1,
+    "checkpoint_gb": 0.398
+   },
+   {
+    "rank": 35,
+    "model": "WhissleAI/steer-tts",
+    "wer": 3.61,
+    "rtfx": 47.85,
+    "utmos": 4.41,
+    "size_b": 0.0407,
+    "checkpoint_gb": 0.217
+   },
+   {
+    "rank": 36,
+    "model": "gradium/phonon-4.5m-en-9voices",
+    "wer": 3.66,
+    "rtfx": 7.92,
+    "utmos": 4.46,
+    "size_b": 0.0072,
+    "checkpoint_gb": 0.022
+   },
+   {
+    "rank": 37,
+    "model": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512 (RL)",
+    "wer": 3.68,
+    "rtfx": 2.78,
+    "utmos": 4.31,
+    "size_b": 0.11,
+    "checkpoint_gb": 4.435
+   },
+   {
+    "rank": 38,
+    "model": "Firoj112/pawp-tts-1.5m",
+    "wer": 3.7,
+    "rtfx": 129.59,
+    "utmos": 2.89,
+    "size_b": 0.0015,
+    "checkpoint_gb": 0.011
+   },
+   {
+    "rank": 39,
+    "model": "ResembleAI/chatterbox (ChatterboxTTS)",
+    "wer": 3.75,
+    "rtfx": 2.18,
+    "utmos": 4.41,
+    "size_b": 0.8,
+    "checkpoint_gb": 3.192
+   },
+   {
+    "rank": 40,
+    "model": "pujan888/kaji-tts",
+    "wer": 3.78,
+    "rtfx": 90.7,
+    "utmos": 3.25,
+    "size_b": 0.0012,
+    "checkpoint_gb": 0.007
+   },
+   {
+    "rank": 41,
+    "model": "OpenMOSS-Team/MOSS-TTS",
+    "wer": 3.8,
+    "rtfx": 6.08,
+    "utmos": 4.27,
+    "size_b": 8.49,
+    "checkpoint_gb": 16.98
+   },
+   {
+    "rank": 42,
+    "model": "TEQUILA123/suxin-light",
+    "wer": 3.92,
+    "rtfx": 70.83,
+    "utmos": 3.94,
+    "size_b": 0.0286,
+    "checkpoint_gb": 0.067
+   },
+   {
+    "rank": 43,
+    "model": "k2-fsa/OmniVoice",
+    "wer": 3.94,
+    "rtfx": 40.09,
+    "utmos": 4.31,
+    "size_b": 0.81,
+    "checkpoint_gb": 3.256
+   },
+   {
+    "rank": 44,
+    "model": "mistralai/Voxtral-4B-TTS-2603",
+    "wer": 3.96,
+    "rtfx": 46.62,
+    "utmos": 4.28,
+    "size_b": 4.0,
+    "checkpoint_gb": 8.005
+   },
+   {
+    "rank": 45,
+    "model": "empero-ai/PiVo-1.4M",
+    "wer": 4.84,
+    "rtfx": 11.31,
+    "utmos": 4.33,
+    "size_b": 0.0014,
+    "checkpoint_gb": 0.006
+   },
+   {
+    "rank": 46,
+    "model": "tencent/AuK",
+    "wer": 5.07,
+    "rtfx": 6.24,
+    "utmos": 4.08,
+    "size_b": 1.53,
+    "checkpoint_gb": 6.76
+   },
+   {
+    "rank": 47,
+    "model": "openbmb/VoxCPM2",
+    "wer": 5.27,
+    "rtfx": 1.84,
+    "utmos": 3.93,
+    "size_b": 2.38,
+    "checkpoint_gb": 4.957
+   },
+   {
+    "rank": 48,
+    "model": "facebook/seamless-m4t-v2-large",
+    "wer": 5.56,
+    "rtfx": 155.84,
+    "utmos": 3.97,
+    "size_b": 1.67,
+    "checkpoint_gb": 9.237
+   },
+   {
+    "rank": 49,
+    "model": "LiquidAI/LFM3-Audio-2B",
+    "wer": 5.64,
+    "rtfx": 14.8,
+    "utmos": 4.45,
+    "size_b": 2.05,
+    "checkpoint_gb": 4.152
+   },
+   {
+    "rank": 50,
+    "model": "microsoft/speecht5_tts",
+    "wer": 8.13,
+    "rtfx": 113.48,
+    "utmos": 4.22,
+    "size_b": 0.14,
+    "checkpoint_gb": 0.585
+   },
+   {
+    "rank": 51,
+    "model": "vibevoice/VibeVoice-1.5B-hf",
+    "wer": 8.22,
+    "rtfx": 22.57,
+    "utmos": 3.37,
+    "size_b": 2.7,
+    "checkpoint_gb": 5.408
+   },
+   {
+    "rank": 52,
+    "model": "nvidia/magpie_tts_multilingual_357m",
+    "wer": 8.67,
+    "rtfx": 12.01,
+    "utmos": 4.46,
+    "size_b": 0.31,
+    "checkpoint_gb": 1.47
+   },
+   {
+    "rank": 53,
+    "model": "naklecha/caramel-2",
+    "wer": 11.26,
+    "rtfx": 2.51,
+    "utmos": 3.84,
+    "size_b": 1.1,
+    "checkpoint_gb": 2.39
+   }
+  ]
+ },
+ "4set": {
+  "scope": "**53 model(s)** evaluated on **all** of 🇬🇧 English across **every** selected dataset — averaged over Seed-TTS, CV3-Eval, MiniMax, ZTTS2-Mini-clean, without voice cloning.",
+  "rows": [
+   {
+    "rank": 1,
+    "model": "oddadmix/tiny-voca-english",
+    "wer": 0.62,
+    "rtfx": 48.12,
+    "utmos": 4.55,
+    "size_b": 0.0045,
+    "checkpoint_gb": 0.021
+   },
+   {
+    "rank": 2,
+    "model": "hexgrad/Kokoro-82M",
+    "wer": 0.64,
+    "rtfx": 78.5,
+    "utmos": 4.51,
+    "size_b": 0.08,
+    "checkpoint_gb": 0.327
+   },
+   {
+    "rank": 3,
+    "model": "drmhse/nano-edge-tts-standalone",
+    "wer": 0.67,
+    "rtfx": 764.23,
+    "utmos": 4.46,
+    "size_b": 0.0033,
+    "checkpoint_gb": 0.013
+   },
+   {
+    "rank": 4,
+    "model": "sahilmahendrakar/Paradee-8M-v1.3",
+    "wer": 0.67,
+    "rtfx": 53.56,
+    "utmos": 4.38,
+    "size_b": 0.008,
+    "checkpoint_gb": 0.008
+   },
+   {
+    "rank": 5,
+    "model": "inclusionAI/Ming-3.0-tts-0.5B",
+    "wer": 0.7,
+    "rtfx": 1.16,
+    "utmos": 4.28,
+    "size_b": 1.48,
+    "checkpoint_gb": 2.987
+   },
+   {
+    "rank": 6,
+    "model": "oddadmix/micro-voca-english",
+    "wer": 0.7,
+    "rtfx": 60.42,
+    "utmos": 4.54,
+    "size_b": 0.0023,
+    "checkpoint_gb": 0.012
+   },
+   {
+    "rank": 7,
+    "model": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512 (RL)",
+    "wer": 0.71,
+    "rtfx": 2.84,
+    "utmos": 4.27,
+    "size_b": 0.11,
+    "checkpoint_gb": 4.435
+   },
+   {
+    "rank": 8,
+    "model": "kyutai/pocket-tts",
+    "wer": 0.71,
+    "rtfx": 9.27,
+    "utmos": 4.37,
+    "size_b": 0.1,
+    "checkpoint_gb": 0.236
+   },
+   {
+    "rank": 9,
+    "model": "gradium/phonon-40m-en",
+    "wer": 0.71,
+    "rtfx": 4.08,
+    "utmos": 4.45,
+    "size_b": 0.0505,
+    "checkpoint_gb": 0.122
+   },
+   {
+    "rank": 10,
+    "model": "neuphonic/neutts-mini-1",
+    "wer": 0.72,
+    "rtfx": 19.84,
+    "utmos": 4.4,
+    "size_b": 0.047,
+    "checkpoint_gb": 0.079
+   },
+   {
+    "rank": 11,
+    "model": "Edge0/Audio8-TTS-Realistic-0.6b",
+    "wer": 0.72,
+    "rtfx": 11.08,
+    "utmos": 4.45,
+    "size_b": 0.94,
+    "checkpoint_gb": 2.552
+   },
+   {
+    "rank": 12,
+    "model": "n4ze3m/tiny-voca (F2)",
+    "wer": 0.73,
+    "rtfx": 53.87,
+    "utmos": 4.43,
+    "size_b": 0.0045,
+    "checkpoint_gb": 0.018
+   },
+   {
+    "rank": 13,
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "wer": 0.74,
+    "rtfx": 13.01,
+    "utmos": 4.43,
+    "size_b": 1.92,
+    "checkpoint_gb": 4.516
+   },
+   {
+    "rank": 14,
+    "model": "gradium/phonon-31m-en",
+    "wer": 0.76,
+    "rtfx": 4.64,
+    "utmos": 4.46,
+    "size_b": 0.0411,
+    "checkpoint_gb": 0.103
+   },
+   {
+    "rank": 15,
+    "model": "n4ze3m/tiny-voca (M2)",
+    "wer": 0.76,
+    "rtfx": 51.03,
+    "utmos": 4.35,
+    "size_b": 0.0045,
+    "checkpoint_gb": 0.018
+   },
+   {
+    "rank": 16,
+    "model": "owensong/Inflect-Mini-v3",
+    "wer": 0.77,
+    "rtfx": 49.81,
+    "utmos": 4.5,
+    "size_b": 0.0343,
+    "checkpoint_gb": 0.165
+   },
+   {
+    "rank": 17,
+    "model": "gradium/phonon-13.3m-en",
+    "wer": 0.78,
+    "rtfx": 7.52,
+    "utmos": 4.48,
+    "size_b": 0.016,
+    "checkpoint_gb": 0.04
+   },
+   {
+    "rank": 18,
+    "model": "software-mansion/Reverb-TTS",
+    "wer": 0.79,
+    "rtfx": 213.68,
+    "utmos": 4.46,
+    "size_b": 0.297,
+    "checkpoint_gb": 0.594
+   },
+   {
+    "rank": 19,
+    "model": "jordand/echo-tts-base",
+    "wer": 0.81,
+    "rtfx": 4.94,
+    "utmos": 4.29,
+    "size_b": 2.8,
+    "checkpoint_gb": 5.602
+   },
+   {
+    "rank": 20,
+    "model": "Supertone/supertonic-3",
+    "wer": 0.82,
+    "rtfx": 54.79,
+    "utmos": 4.45,
+    "size_b": 0.1,
+    "checkpoint_gb": 0.398
+   },
+   {
+    "rank": 21,
+    "model": "k2-fsa/OmniVoice",
+    "wer": 0.86,
+    "rtfx": 40.09,
+    "utmos": 4.38,
+    "size_b": 0.81,
+    "checkpoint_gb": 3.256
+   },
+   {
+    "rank": 22,
+    "model": "empero-ai/PiVo-1.4M",
+    "wer": 0.88,
+    "rtfx": 11.43,
+    "utmos": 4.33,
+    "size_b": 0.0014,
+    "checkpoint_gb": 0.006
+   },
+   {
+    "rank": 23,
+    "model": "gradium/phonon-6.8m-en",
+    "wer": 0.88,
+    "rtfx": 8.03,
+    "utmos": 4.46,
+    "size_b": 0.0095,
+    "checkpoint_gb": 0.026
+   },
+   {
+    "rank": 24,
+    "model": "Zyphra/ZONOS3-Mini",
+    "wer": 0.91,
+    "rtfx": 71.28,
+    "utmos": 4.37,
+    "size_b": 0.8,
+    "checkpoint_gb": 9.733
+   },
+   {
+    "rank": 25,
+    "model": "spybyscript/scyllasband",
+    "wer": 0.93,
+    "rtfx": 115.11,
+    "utmos": 4.34,
+    "size_b": 0.16,
+    "checkpoint_gb": 0.816
+   },
+   {
+    "rank": 26,
+    "model": "ampixa/sanoTTS (heart)",
+    "wer": 0.93,
+    "rtfx": 130.64,
+    "utmos": 3.26,
+    "size_b": 0.0023,
+    "checkpoint_gb": 0.009
+   },
+   {
+    "rank": 27,
+    "model": "ampixa/sanoTTS (heart-nano)",
+    "wer": 0.93,
+    "rtfx": 173.14,
+    "utmos": 3.88,
+    "size_b": 0.0001,
+    "checkpoint_gb": 0.000345
+   },
+   {
+    "rank": 28,
+    "model": "ResembleAI/chatterbox (ChatterboxTTS)",
+    "wer": 0.98,
+    "rtfx": 2.25,
+    "utmos": 4.4,
+    "size_b": 0.8,
+    "checkpoint_gb": 3.192
+   },
+   {
+    "rank": 29,
+    "model": "lion-ai/wilga",
+    "wer": 0.99,
+    "rtfx": 37.0,
+    "utmos": 4.24,
+    "size_b": 0.006,
+    "checkpoint_gb": 0.048
+   },
+   {
+    "rank": 30,
+    "model": "WhissleAI/steer-tts",
+    "wer": 1.0,
+    "rtfx": 52.91,
+    "utmos": 4.4,
+    "size_b": 0.0407,
+    "checkpoint_gb": 0.217
+   },
+   {
+    "rank": 31,
+    "model": "maya-research/maya2-native",
+    "wer": 1.03,
+    "rtfx": 100.74,
+    "utmos": 4.15,
+    "size_b": 2.03,
+    "checkpoint_gb": 5.005
+   },
+   {
+    "rank": 32,
+    "model": "microsoft/VibeVoice-Realtime-0.5B",
+    "wer": 1.03,
+    "rtfx": 2.73,
+    "utmos": 4.46,
+    "size_b": 1.36,
+    "checkpoint_gb": 2.035
+   },
+   {
+    "rank": 33,
+    "model": "WhissleAI/steer-tts-edge",
+    "wer": 1.06,
+    "rtfx": 105.88,
+    "utmos": 4.32,
+    "size_b": 0.0155,
+    "checkpoint_gb": 0.011
+   },
+   {
+    "rank": 34,
+    "model": "BreezeBlue/Breeze-TTS-2",
+    "wer": 1.08,
+    "rtfx": 3.31,
+    "utmos": 3.95,
+    "size_b": 3.47,
+    "checkpoint_gb": 7.649
+   },
+   {
+    "rank": 35,
+    "model": "LiquidAI/LFM3-Audio-2B",
+    "wer": 1.11,
+    "rtfx": 14.42,
+    "utmos": 4.46,
+    "size_b": 2.05,
+    "checkpoint_gb": 4.152
+   },
+   {
+    "rank": 36,
+    "model": "ConwayResearch/Underdog-Woof",
+    "wer": 1.12,
+    "rtfx": 12.72,
+    "utmos": 4.46,
+    "size_b": 0.038,
+    "checkpoint_gb": 0.041
+   },
+   {
+    "rank": 37,
+    "model": "IndexTeam/IndexTTS-2.5",
+    "wer": 1.28,
+    "rtfx": 2.37,
+    "utmos": 3.82,
+    "size_b": 1.67,
+    "checkpoint_gb": 5.474
+   },
+   {
+    "rank": 38,
+    "model": "tencent/AuK",
+    "wer": 1.33,
+    "rtfx": 6.4,
+    "utmos": 4.0,
+    "size_b": 1.53,
+    "checkpoint_gb": 6.76
+   },
+   {
+    "rank": 39,
+    "model": "facebook/seamless-m4t-v2-large",
+    "wer": 1.36,
+    "rtfx": 163.29,
+    "utmos": 3.98,
+    "size_b": 1.67,
+    "checkpoint_gb": 9.237
+   },
+   {
+    "rank": 40,
+    "model": "karlhajal/neural-concat-tts",
+    "wer": 1.4,
+    "rtfx": 17.28,
+    "utmos": 4.16,
+    "size_b": 0.02,
+    "checkpoint_gb": 0.379
+   },
+   {
+    "rank": 41,
+    "model": "pujan888/kaji-tts",
+    "wer": 1.49,
+    "rtfx": 91.94,
+    "utmos": 3.21,
+    "size_b": 0.0012,
+    "checkpoint_gb": 0.007
+   },
+   {
+    "rank": 42,
+    "model": "mistralai/Voxtral-4B-TTS-2603",
+    "wer": 1.57,
+    "rtfx": 48.32,
+    "utmos": 4.29,
+    "size_b": 4.0,
+    "checkpoint_gb": 8.005
+   },
+   {
+    "rank": 43,
+    "model": "nvidia/magpie_tts_multilingual_357m",
+    "wer": 1.65,
+    "rtfx": 11.66,
+    "utmos": 4.47,
+    "size_b": 0.31,
+    "checkpoint_gb": 1.47
+   },
+   {
+    "rank": 44,
+    "model": "TEQUILA123/suxin-light",
+    "wer": 1.67,
+    "rtfx": 71.82,
+    "utmos": 3.92,
+    "size_b": 0.0286,
+    "checkpoint_gb": 0.067
+   },
+   {
+    "rank": 45,
+    "model": "fishaudio/drama-3",
+    "wer": 1.7,
+    "rtfx": 22.7,
+    "utmos": 4.44,
+    "size_b": 35.0,
+    "checkpoint_gb": 41.475
+   },
+   {
+    "rank": 46,
+    "model": "microsoft/speecht5_tts",
+    "wer": 1.77,
+    "rtfx": 111.29,
+    "utmos": 4.26,
+    "size_b": 0.14,
+    "checkpoint_gb": 0.585
+   },
+   {
+    "rank": 47,
+    "model": "Firoj112/pawp-tts-1.5m",
+    "wer": 1.8,
+    "rtfx": 119.4,
+    "utmos": 2.83,
+    "size_b": 0.0015,
+    "checkpoint_gb": 0.011
+   },
+   {
+    "rank": 48,
+    "model": "OpenMOSS-Team/MOSS-TTS",
+    "wer": 1.85,
+    "rtfx": 3.09,
+    "utmos": 4.27,
+    "size_b": 8.49,
+    "checkpoint_gb": 16.98
+   },
+   {
+    "rank": 49,
+    "model": "gradium/phonon-4.5m-en-9voices",
+    "wer": 1.99,
+    "rtfx": 8.09,
+    "utmos": 4.46,
+    "size_b": 0.0072,
+    "checkpoint_gb": 0.022
+   },
+   {
+    "rank": 50,
+    "model": "openbmb/VoxCPM2",
+    "wer": 2.24,
+    "rtfx": 1.85,
+    "utmos": 3.94,
+    "size_b": 2.38,
+    "checkpoint_gb": 4.957
+   },
+   {
+    "rank": 51,
+    "model": "bosonai/higgs-tts-3-4b",
+    "wer": 2.33,
+    "rtfx": 61.19,
+    "utmos": 4.41,
+    "size_b": 4.65,
+    "checkpoint_gb": 9.31
+   },
+   {
+    "rank": 52,
+    "model": "naklecha/caramel-2",
+    "wer": 3.6,
+    "rtfx": 2.57,
+    "utmos": 3.88,
+    "size_b": 1.1,
+    "checkpoint_gb": 2.39
+   },
+   {
+    "rank": 53,
+    "model": "vibevoice/VibeVoice-1.5B-hf",
+    "wer": 3.64,
+    "rtfx": 22.84,
+    "utmos": 3.43,
+    "size_b": 2.7,
+    "checkpoint_gb": 5.408
+   }
+  ]
+ },
+ "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard, results version 22-12-2026, English, no voice cloning, read 23 Dec 2026"
+}

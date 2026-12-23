@@ -35,26 +35,28 @@ Named after Bhole (Lord Shiva), the one who listens to everyone.
 
 ## BHOLE TTS results
 
-[Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard) English sets (2,241
-sentences), scored with the leaderboard's own code and judges (Qwen3-ASR-1.7B for word error rate, UTMOS22 for
-naturalness). BHOLE numbers are our own run. Published numbers as of 18 Dec 2026.
+The maintainers of the English [Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard)
+ran BHOLE themselves on 5 sets and 2,241 sentences: **1.61 % word error rate**, which places it **5th of 54** against
+the board of 22 Dec 2026. The scores are [public in the pull request](https://github.com/huggingface/open-tts-leaderboard/pull/103);
+the board itself does not list BHOLE yet.
 
 | Model | Size | Avg WER ⬇ | WER without hard sentences ⬇ | UTMOS ⬆ |
 |---|---|---|---|---|
-| tiny-voca-english (#1) | 4.5M | 1.39 | 0.62 | 4.55 |
-| Kokoro-82M (our teacher) | 82M | 1.97 | 0.64 | 4.51 |
-| Paradee-8M | 8M | 2.06 | 0.67 | 4.38 |
-| **BHOLE TTS, heart** | **5.0M** | **2.52** | **0.78** | **4.44** |
-| **BHOLE TTS, fenrir** | **5.0M** | **2.60** | **0.80** | **4.21** |
-| Qwen3-TTS 1.7B | 1.9B | 3.08 | 0.75 | 4.43 |
-| Pocket-TTS | 100M | 3.27 | 0.71 | 4.37 |
-| VibeVoice-Realtime 0.5B | 1.4B | 3.65 | 1.03 | 4.46 |
-| CosyVoice3 0.5B | 110M | 3.81 | 0.73 | 4.27 |
-| Chatterbox | 800M | 3.84 | 0.98 | 4.41 |
-| Voxtral-4B-TTS | 4.0B | 4.22 | 1.58 | 4.28 |
+| NeuTTS Mini 1 (#1) | 47M | 1.07 | 0.72 | 4.40 |
+| tiny-voca-english (#2) | 4.5M | 1.10 | 0.62 | 4.55 |
+| **BHOLE TTS, heart (#5)** | **5.0M** | **1.61** | **0.80** | **4.44** |
+| Kokoro-82M (our teacher, #9) | 82M | 1.84 | 0.64 | 4.51 |
+| Paradee-8M | 8M | 1.93 | 0.67 | 4.38 |
+| Qwen3-TTS 1.7B | 1.9B | 2.87 | 0.74 | 4.43 |
+| Pocket-TTS | 100M | 3.17 | 0.71 | 4.37 |
+| VibeVoice-Realtime 0.5B | 1.4B | 3.53 | 1.03 | 4.46 |
+| CosyVoice3 0.5B | 110M | 3.68 | 0.71 | 4.31 |
+| Chatterbox | 800M | 3.75 | 0.98 | 4.41 |
+| Voxtral-4B-TTS | 4.0B | 3.96 | 1.57 | 4.28 |
 
-That would put BHOLE TTS **15th of 53** on the headline, at 5M parameters. Its naturalness is within 0.07 of
-its 16× larger teacher. The full table, all 52 published models, sizes and speed are in [BENCHMARK.md](BENCHMARK.md).
+Kokoro, the 16× larger teacher, still sounds a little more natural (UTMOS 4.51) and makes fewer errors on ordinary
+sentences. They ran the heart voice only; in our own run fenrir was slightly behind (UTMOS 4.21). More
+tables, sizes and speed are in [BENCHMARK.md](BENCHMARK.md).
 
 ## BHOLE STT results
 

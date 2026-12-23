@@ -9,7 +9,7 @@ import soundfile as sf
 
 from bhole.onnx_tts import OnnxTTS
 
-OUT, FILM = pathlib.Path("dist/hf"), "video/bhole-launch/renders/bhole-launch-v3-16x9.mp4"
+OUT, FILM = pathlib.Path("dist/hf"), "video/bhole-launch/renders/bhole-launch-v4-16x9.mp4"
 RUNTIME = "__init__ audio block cli g2p lm nlm onnx_tts stt text tts tts2 verbalize vocoder".split()
 SAY = '''"""python say.py "Hello there." [--voice heart|fenrir] [--speed 1.0] [--out hello.wav]"""
 import argparse

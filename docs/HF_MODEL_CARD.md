@@ -60,20 +60,22 @@ sf.write("hello.wav", tts.say("Hello there.", spk=0, speed=1.0), 24000)   # spk 
 | Time to first sound | 90 ms median (PyTorch, 4 threads) |
 | RAM for the loaded ONNX model | 114 MB, not counting Python. It rises while speaking: about 134 MB for a 3 s line, 266 MB for an 11 s line |
 
-[Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard) English sets, 2,241 sentences, scored with
-the leaderboard's own code. **BHOLE's rows are our own run; it is not on the hosted board.** Other rows are the published numbers of 18 Dec 2026.
+The maintainers of the English [Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard)
+ran BHOLE themselves on 2,241 sentences: **1.61 % word error rate**, which places it **5th of 54** against the board of
+22 Dec 2026. The scores are [public in the pull request](https://github.com/huggingface/open-tts-leaderboard/pull/103);
+the board itself does not list BHOLE yet.
 
 | Model | Size | Word error rate (lower is better) | UTMOS naturalness (higher is better) |
 |---|---|---|---|
-| tiny-voca-english (#1) | 4.5M | 1.39 % | 4.55 |
-| Kokoro-82M (BHOLE's teacher) | 82M | 1.97 % | 4.51 |
-| **BHOLE, heart** | **5.0M** | **2.52 %** | **4.44** |
-| **BHOLE, fenrir** | **5.0M** | **2.60 %** | **4.21** |
-| Qwen3-TTS 1.7B | 1.9B | 3.08 % | 4.43 |
-| Chatterbox | 800M | 3.84 % | 4.41 |
-| Voxtral-4B-TTS | 4.0B | 4.22 % | 4.28 |
+| NeuTTS Mini 1 (#1) | 47M | 1.07 % | 4.40 |
+| tiny-voca-english (#2) | 4.5M | 1.10 % | 4.55 |
+| **BHOLE, heart (#5)** | **5.0M** | **1.61 %** | **4.44** |
+| Kokoro-82M (BHOLE's teacher, #9) | 82M | 1.84 % | 4.51 |
+| Qwen3-TTS 1.7B | 1.9B | 2.87 % | 4.43 |
+| Chatterbox | 800M | 3.75 % | 4.41 |
+| Voxtral-4B-TTS | 4.0B | 3.96 % | 4.28 |
 
-The heart voice would place **15th of 53** by word error rate.
+They ran the heart voice only; in our own run fenrir was slightly behind (UTMOS 4.21).
 
 ## Speech to text (add-on)
 

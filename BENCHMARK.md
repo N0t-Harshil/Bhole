@@ -24,7 +24,7 @@ Below, "TTS4" and "STT5" are the release models; other names are earlier runs.
 ### 0.1 Size against the published TTS models
 
 Size = parameters as the Open TTS Leaderboard lists them, checkpoint = its "Checkpoint Size" column
-(18 Dec 2026). WER = headline 5-set average.
+(18 Dec 2026). WER = headline 5-set average, older scoring (see 2.3).
 
 | Model | Params | Checkpoint | Avg WER % | UTMOS22 |
 |---|---|---|---|---|
@@ -198,10 +198,29 @@ TTS5 (more Kokoro data, 120k more steps) ties TTS4 on heart and is worse on fenr
 
 ### 2.3 BHOLE TTS next to the published Open TTS Leaderboard
 
+**Official result, 23 Dec 2026** ([huggingface/open-tts-leaderboard#103](https://github.com/huggingface/open-tts-leaderboard/pull/103)).
+The maintainers ran the ONNX build, heart voice, on HF Jobs. On the results version of 22 Dec 2026 (53 models, saved in
+`benchmarks/published/open_tts_leaderboard_2026-12-22.json`) its 1.61 % would be **5th of 54**. The board does not list BHOLE yet.
+
+| Set | WER %, our run | WER %, official | RTFx, official (4 threads, H200 host CPU) | UTMOS22, official |
+|---|---|---|---|---|
+| Seed-TTS eval | 0.89 | 0.88 | 38.09 | 4.433 |
+| CV3 eval | 1.18 | 1.17 | 20.27 | 4.435 |
+| MiniMax eval | 0.32 | 0.32 | 23.76 | 4.448 |
+| ZTTS2 mini (clean) | 0.74 | 0.83 | 17.89 | 4.432 |
+| Gradium hard sentences | 9.48 | 4.83 | 29.33 | 4.440 |
+| **All 5** | **2.52** | **1.61** | **27.45** | **4.438** |
+
+Gradium moved because the board changed its scoring on 22 Dec: a date, amount, code or time now counts as correct in
+any of its valid readings. Every model was rescored, so **the numbers below and in 0.1, 2.2 and Appendix A use the
+older scoring and must not be compared with the current board.**
+
+#### Our own run, before the scoring change
+
 Published numbers: [Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard), results
 version 18 Dec 2026, English, no voice cloning, 52 models (read 21 Dec 2026 through the Space's public API; saved in
 `benchmarks/published/open_tts_leaderboard_2026-12-18.json`). BHOLE numbers are our own local run of the leaderboard's code on the same
-2,241 sentences with the same judges (Qwen3-ASR-1.7B for WER, UTMOS22). BHOLE is not on the hosted board yet.
+2,241 sentences with the same judges (Qwen3-ASR-1.7B for WER, UTMOS22). BHOLE was not on the hosted board then.
 
 **The headline average includes Gradium hard sentences.** The Space says: "averaged over Seed-TTS, CV3-Eval,
 MiniMax, ZTTS2-Mini-clean, Gradium-hard". Our earlier note assumed a 4-set average; that was wrong for the current

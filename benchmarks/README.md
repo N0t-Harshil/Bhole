@@ -23,6 +23,7 @@ python benchmarks/tts_speed.py weights/tts.pt --threads 1 4 8
 - `tts_speed_cpu.json`, `tts_speed_gpu.json`: the speed runs.
 
 ## published/
+`open_tts_leaderboard_2026-12-22.json`: the same board after its scoring change of 22 Dec 2026 (53 models).
 `open_tts_leaderboard_2026-12-18.json`: the hosted Open TTS Leaderboard (results version 18 Dec 2026, English, no
 voice cloning, 52 models), both the 5-set headline and the 4-set view, read through the Space's public API.
 
