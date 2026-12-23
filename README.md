@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="media/bhole_launch.mp4"><img src="media/poster.jpg" alt="BHOLE launch video" width="820"></a>
+<a href="media/bhole_update.mp4"><img src="media/cover.jpg" alt="BHOLE video: the official score places it 5th of 54 on the Open TTS Leaderboard" width="820"></a>
 
 # BHOLE
 
@@ -8,7 +8,7 @@
 
 A tiny text-to-speech model and a tiny speech-to-text model, written and trained from scratch on one laptop.
 
-**Open source, available now.** [**Try it in your browser**](https://huggingface.co/spaces/N0t-Harshil/BHOLE) · [Models on Hugging Face](https://huggingface.co/N0t-Harshil/BHOLE) · [Watch the launch video](media/bhole_launch.mp4) (all voices in it are BHOLE's own)
+**Open source, available now.** [**Try it in your browser**](https://huggingface.co/spaces/N0t-Harshil/BHOLE) · [Models on Hugging Face](https://huggingface.co/N0t-Harshil/BHOLE) · [Watch the 18 s video](media/bhole_update.mp4) or the [full launch film](media/bhole_launch.mp4) (all voices in them are BHOLE's own)
 
 </div>
 

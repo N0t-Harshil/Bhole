@@ -9,7 +9,7 @@ import soundfile as sf
 
 from bhole.onnx_tts import OnnxTTS
 
-OUT, FILM = pathlib.Path("dist/hf"), "video/bhole-launch/renders/bhole-launch-v4-16x9.mp4"
+OUT, RENDERS = pathlib.Path("dist/hf"), "video/bhole-launch/renders"
 RUNTIME = "__init__ audio block cli g2p lm nlm onnx_tts stt text tts tts2 verbalize vocoder".split()
 SAY = '''"""python say.py "Hello there." [--voice heart|fenrir] [--speed 1.0] [--out hello.wav]"""
 import argparse
@@ -44,8 +44,9 @@ shutil.copy("docs/HF_MODEL_CARD.md", OUT / "README.md")
     "name": "BHOLE", "language": "en", "sample_rate": 24000, "voices": ["heart", "fenrir"],
     "tts": {"parameters": 4_980_000, "g2p_parameters": 830_000, "pytorch": "tts.pt", "onnx": "tts_onnx"},
     "stt": {"parameters": 10_110_000, "pytorch": "stt.pt", "sample_rate": 16000}}, indent=2) + "\n", encoding="utf-8")
-shutil.copy(FILM, OUT / "media/bhole_launch.mp4")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "41", "-i", FILM, "-frames:v", "1", "-q:v", "2", str(OUT / "media/poster.jpg")], check=True)
+shutil.copy(f"{RENDERS}/bhole-launch-v4-16x9.mp4", OUT / "media/bhole_launch.mp4")
+shutil.copy(f"{RENDERS}/bhole-update-16x9.mp4", OUT / "media/bhole_update.mp4")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "9", "-i", str(OUT / "media/bhole_update.mp4"), "-frames:v", "1", "-q:v", "2", str(OUT / "media/cover.jpg")], check=True)
 (OUT / "say.py").write_text(SAY, encoding="utf-8")
 tts = OnnxTTS("weights/tts_onnx")
 for i, v in enumerate(("heart", "fenrir")):

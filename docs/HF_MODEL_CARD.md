@@ -11,7 +11,7 @@ tags:
   - cpu
   - on-device
   - tiny
-thumbnail: https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/poster.jpg
+thumbnail: https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/cover.jpg
 ---
 
 # BHOLE
@@ -20,9 +20,9 @@ thumbnail: https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/poster.jp
 
 **[Try it in your browser](https://huggingface.co/spaces/N0t-Harshil/BHOLE)**: nothing to install, and your text stays on your device.
 
-<video controls width="100%" poster="https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/poster.jpg" src="https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/bhole_launch.mp4"></video>
+<video controls width="100%" poster="https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/cover.jpg" src="https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/bhole_update.mp4"></video>
 
-Every voice in the video is BHOLE's own output.
+Every voice in the video is BHOLE's own output. [Watch the full launch film](https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/bhole_launch.mp4).
 
 | Voice | Sample |
 |---|---|
