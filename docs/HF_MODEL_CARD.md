@@ -18,6 +18,8 @@ thumbnail: https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/poster.jp
 
 **Tiny model. Big voice.** English text to speech in 13.7 MB. It runs on an ordinary CPU, offline, and is Apache-2.0.
 
+**[Try it in your browser](https://huggingface.co/spaces/N0t-Harshil/BHOLE)**: nothing to install, and your text stays on your device.
+
 <video controls width="100%" poster="https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/poster.jpg" src="https://huggingface.co/N0t-Harshil/BHOLE/resolve/main/media/bhole_launch.mp4"></video>
 
 Every voice in the video is BHOLE's own output.

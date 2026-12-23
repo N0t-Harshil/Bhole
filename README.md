@@ -8,7 +8,7 @@
 
 A tiny text-to-speech model and a tiny speech-to-text model, written and trained from scratch on one laptop.
 
-**Open source, available now.** [Models on Hugging Face](https://huggingface.co/N0t-Harshil/BHOLE) · [Watch the launch video](media/bhole_launch.mp4) (all voices in it are BHOLE's own)
+**Open source, available now.** [**Try it in your browser**](https://huggingface.co/spaces/N0t-Harshil/BHOLE) · [Models on Hugging Face](https://huggingface.co/N0t-Harshil/BHOLE) · [Watch the launch video](media/bhole_launch.mp4) (all voices in it are BHOLE's own)
 
 </div>
 
@@ -126,6 +126,7 @@ weights/        the release model files (download from Hugging Face; not in git)
 benchmarks/     leaderboard + speed scripts, our raw results, the published leaderboard snapshot
 recipes/        the data and training scripts + configs that built the release models
 tools/          ONNX export, Hugging Face package, launch video voice
+demo/           the live demo: a static page that runs the TTS in the browser
 tests/          pytest suite (python -m pytest)
 legacy/         BHOLE v1 (Nov 2026): notebooks and local runners of the first pipeline
 docs/, media/   design notes, launch video

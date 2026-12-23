@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232038f5'/%3E%3Cpath d='M26 42v16M50 30v40M74 36v28' stroke='%23f6f1e6' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>BHOLE: a 13.7 MB voice, running in your browser</title>
+<meta name="description" content="Type a sentence and hear BHOLE, a tiny open source text-to-speech model, speak it on your own device.">
+<style>
+@font-face { font-family: Anybody; src: url(anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+:root { --blue: #2038f5; --bone: #f6f1e6; --ink: #121212; --sun: #ffc700; --red: #ff4a1c; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Anybody, system-ui, sans-serif; background: var(--blue); color: var(--bone); min-height: 100vh; }
+main { max-width: 1080px; margin: 0 auto; padding: clamp(20px, 4vw, 48px); display: grid; gap: clamp(18px, 2.6vw, 30px); }
+header { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+.tile { flex: none; width: clamp(76px, 13vw, 136px); aspect-ratio: 1; border-radius: 24%; background: var(--bone); display: flex; align-items: center; justify-content: center; gap: 10%; }
+.tile i { width: 14.5%; height: calc(var(--h) * 1%); border-radius: 99px; background: var(--blue); }
+h1 { font-size: clamp(50px, 12.6vw, 142px); font-weight: 880; font-stretch: 100%; line-height: .8; }
+.lead { font-size: clamp(18px, 2.3vw, 25px); font-weight: 560; line-height: 1.35; max-width: 34em; }
+form { display: grid; gap: 16px; }
+label, legend { font-weight: 700; font-size: 16px; }
+textarea { display: block; width: 100%; margin-top: 8px; min-height: 3.6em; resize: vertical; border: 0; border-radius: 0; padding: 20px 22px; background: var(--bone); color: var(--ink); font: 760 clamp(25px, 4.2vw, 44px)/1.12 Anybody, system-ui, sans-serif; }
+.tries { display: flex; flex-wrap: wrap; gap: 8px; }
+.tries button { font: 620 15px Anybody, system-ui, sans-serif; color: var(--bone); background: none; border: 2px solid var(--bone); padding: 9px 13px; min-height: 44px; cursor: pointer; text-align: left; }
+.tries button:hover { background: var(--bone); color: var(--ink); }
+.controls { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: end; }
+fieldset { border: 0; padding: 0; }
+.voices { display: flex; margin-top: 8px; }
+.voices label { cursor: pointer; }
+.voices span { display: grid; place-items: center; min-height: 52px; padding: 0 22px; background: var(--ink); color: var(--bone); font-size: 18px; }
+.voices input { position: absolute; opacity: 0; }
+.voices input:checked + span { background: var(--sun); color: var(--ink); }
+.speed input { display: block; width: 190px; height: 52px; margin-top: 8px; accent-color: var(--sun); }
+#go { flex: 1 1 240px; min-height: 76px; border: 0; background: var(--red); color: var(--ink); font: 880 34px Anybody, system-ui, sans-serif; font-stretch: 125%; cursor: pointer; }
+#go:hover:not(:disabled) { background: var(--sun); }
+#go:disabled { cursor: progress; background: linear-gradient(90deg, var(--sun) calc(var(--p, 0) * 100%), #7f8bf9 0); font-size: 21px; font-stretch: 100%; }
+:focus-visible { outline: 4px solid var(--bone); outline-offset: 3px; }
+.voices input:focus-visible + span { outline: 4px solid var(--bone); outline-offset: 3px; position: relative; }
+textarea:focus-visible { outline-color: var(--sun); }
+#out { background: var(--ink); padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; min-height: 92px; }
+#status { flex: 1 1 300px; font-size: 18px; font-weight: 560; line-height: 1.35; }
+audio { flex: 1 1 280px; height: 48px; }
+a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+footer { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 16px; line-height: 1.4; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="tile" aria-hidden="true"><i style="--h:30"></i><i style="--h:54"></i><i style="--h:41"></i></div>
+    <h1>BHOLE</h1>
+  </header>
+  <p class="lead">Type something and I'll say it. The whole model runs right here in your browser, so your words never leave this device.</p>
+  <form id="form">
+    <div>
+      <label for="text">What should I say? (English, up to 400 characters)</label>
+      <textarea id="text" maxlength="400" required>Hello, I'm BHOLE. Tiny model, big voice.</textarea>
+    </div>
+    <div class="tries" role="group" aria-label="Lines to try">
+      <button type="button">No cloud. No internet. No problem.</button>
+      <button type="button">She sells sea shells by the sea shore.</button>
+      <button type="button">I have five million parameters, and I'm not afraid to use them.</button>
+    </div>
+    <div class="controls">
+      <fieldset><legend>Voice</legend><div class="voices">
+        <label><input type="radio" name="voice" value="0" checked><span>Heart</span></label>
+        <label><input type="radio" name="voice" value="1"><span>Fenrir</span></label>
+      </div></fieldset>
+      <label class="speed">Speed <output id="rate">1.0×</output><input id="speed" type="range" min="0.6" max="1.6" step="0.1" value="1"></label>
+      <button id="go" disabled>Loading…</button>
+    </div>
+  </form>
+  <section id="out" aria-label="Result">
+    <p id="status" role="status">Downloading the voice. This takes a moment the first time.</p>
+    <audio id="player" controls hidden></audio>
+    <a id="save" download="bhole.wav" hidden>Save WAV</a>
+  </section>
+  <footer>
+    <a href="https://huggingface.co/N0t-Harshil/BHOLE" target="_blank" rel="noopener">Get the model</a>
+    <a href="https://github.com/N0t-Harshil/Bhole" target="_blank" rel="noopener">Code on GitHub</a>
+    <span>Open source, Apache 2.0. Numbers and dates are its weak spot.</span>
+  </footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), go = $("go"), status = $("status"), player = $("player"), save = $("save"), bars = document.querySelectorAll(".tile i");
+const worker = new Worker("worker.js", { type: "module" }), RATE = 24000;
+let env = [], url;
+const busy = (label, p = 0) => { go.disabled = true; go.textContent = label; go.style.setProperty("--p", p); };
+const idle = () => { go.disabled = false; go.textContent = "Say it"; };
+
+function wavFile(x) {                                    // 16-bit mono
+  const v = new DataView(new ArrayBuffer(44 + x.length * 2)), s = (at, t) => [...t].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 36 + x.length * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, x.length * 2, true);
+  x.forEach((a, i) => v.setInt16(44 + i * 2, a * 32767, true));
+  return new Blob([v], { type: "audio/wav" });
+}
+function loudness(x) {                                   // one value per 20 ms, 0 to 1
+  const n = RATE / 50, e = []; for (let i = 0; i + n <= x.length; i += n) { let s = 0; for (let j = i; j < i + n; j++) s += x[j] * x[j]; e.push(Math.sqrt(s / n)); }
+  const top = Math.max(...e, 1e-6); return e.map((v) => v / top);
+}
+function move() {                                        // the logo's bars follow the voice that is playing
+  const at = Math.floor(player.currentTime * 50), on = !player.paused;
+  bars.forEach((b, i) => b.style.setProperty("--h", [30, 54, 41][i] * (on ? 0.75 + 0.75 * (env[at - i * 2] || 0) : 1)));
+  if (on) requestAnimationFrame(move);
+}
+player.onplay = move;
+
+worker.onmessage = ({ data: m }) => {
+  if (m.type === "progress") busy(`Loading ${Math.round(m.value * 100)}%`, m.value);
+  else if (m.type === "ready") { idle(); status.textContent = "Ready. Press “Say it”."; }
+  else if (m.type === "speaking") busy(m.of > 1 ? `Making part ${m.part} of ${m.of}` : "Making the voice…", (m.part - 0.5) / m.of);
+  else if (m.type === "failed") { go.textContent = "Not loaded"; status.textContent = `The voice could not be loaded (${m.message}). Check your connection and reload the page.`; }
+  else if (m.type === "error") { idle(); status.textContent = "Sorry, that one failed. Try a different sentence, or reload the page."; }
+  else if (m.type === "audio") {
+    idle();
+    if (!m.audio.length) { status.textContent = "I found no English words in that. Try letters or numbers."; return; }
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(wavFile(m.audio)); env = loudness(m.audio); player.src = save.href = url; player.hidden = save.hidden = false;
+    const long = m.audio.length / RATE; status.textContent = `${long.toFixed(1)} seconds of speech, made in ${m.seconds.toFixed(1)} seconds on your device.`;
+    player.play().catch(() => { status.textContent += " Press play to hear it."; });
+  }
+};
+worker.onerror = () => { go.textContent = "Not loaded"; status.textContent = "This browser could not start the voice. Try a current version of Chrome, Edge, Firefox or Safari."; };
+$("form").onsubmit = (e) => { e.preventDefault(); if (go.disabled) return; busy("Making the voice…"); player.pause(); worker.postMessage({ text: $("text").value, spk: +document.querySelector("[name=voice]:checked").value, speed: +$("speed").value }); };
+$("speed").oninput = (e) => { $("rate").textContent = (+e.target.value).toFixed(1) + "×"; };
+document.querySelectorAll(".tries button").forEach((b) => b.onclick = () => { $("text").value = b.textContent; if (!go.disabled) $("form").requestSubmit(); });
+</script>
+</body>
+</html>
