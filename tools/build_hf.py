@@ -1,5 +1,6 @@
 """Stage the Hugging Face model repo in dist/hf: model card, weights, and only the code needed to run them.
 Run from the repo root: python tools/build_hf.py, then: hf upload N0t-Harshil/BHOLE dist/hf ."""
+import json
 import pathlib
 import shutil
 import subprocess
@@ -38,6 +39,11 @@ for f in ("LICENSE", "NOTICE", "weights/tts.pt", "weights/stt.pt"):
     shutil.copy(f, OUT)
 shutil.copytree("weights/tts_onnx", OUT / "tts_onnx")
 shutil.copy("docs/HF_MODEL_CARD.md", OUT / "README.md")
+# the Hub counts a download when config.json is fetched, so without this file it shows 0
+(OUT / "config.json").write_text(json.dumps({
+    "name": "BHOLE", "language": "en", "sample_rate": 24000, "voices": ["heart", "fenrir"],
+    "tts": {"parameters": 4_980_000, "g2p_parameters": 830_000, "pytorch": "tts.pt", "onnx": "tts_onnx"},
+    "stt": {"parameters": 10_110_000, "pytorch": "stt.pt", "sample_rate": 16000}}, indent=2) + "\n", encoding="utf-8")
 shutil.copy(FILM, OUT / "media/bhole_launch.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "41", "-i", FILM, "-frames:v", "1", "-q:v", "2", str(OUT / "media/poster.jpg")], check=True)
 (OUT / "say.py").write_text(SAY, encoding="utf-8")
